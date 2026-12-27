@@ -991,6 +991,7 @@ $("testiForm").addEventListener("submit", function(e){
 
 /* ---------- musik: nada lembut buatan sendiri (WebAudio), bunyi setelah di-tap ---------- */
 var audio = null, musicOn = false, musicTimer = null, step = 0, trackIndex = 0;
+var musicPausedByBackground = false;
 var trackAudio = new Audio();
 trackAudio.preload = "auto";
 trackAudio.setAttribute("playsinline","");
@@ -1037,7 +1038,9 @@ function renderMusic(){
   $("trackTitle").textContent = track.title;
   $("trackStatus").textContent = musicOn
     ? "Lagi diputar • lagu " + (trackIndex+1) + " dari " + TRACKS.length
-    : "Tap di mana saja, musik nyala — lagu " + (trackIndex+1) + " dari " + TRACKS.length + ".";
+    : musicPausedByBackground
+      ? "Musik dijeda — tap di mana saja buat lanjut."
+      : "Tap di mana saja, musik nyala — lagu " + (trackIndex+1) + " dari " + TRACKS.length + ".";
   $("playerCard").classList.toggle("playing", musicOn);
   var pauseBtn = $("musicPauseBtn");
   pauseBtn.textContent = musicOn ? "❚❚ Jeda" : "▶ Putar";
@@ -1063,11 +1066,14 @@ function startCurrentTrack(silentFail){
     var p;
     try { p = trackAudio.play(); } catch(err){ p = Promise.reject(err); }
     if(p && p.then){
-      p.then(function(){ firstTapMusicDone = true; }).catch(function(){
+      p.then(function(){
+        if(!musicOn){ trackAudio.pause(); return; }
+        firstTapMusicDone = true; musicPausedByBackground = false;
+      }).catch(function(){
         musicOn = false; firstTapMusicDone = false; renderMusic();
         if(!silentFail) toast("Musik belum bisa diputar, tap Putar lagi ya");
       });
-    } else { firstTapMusicDone = true; }
+    } else { firstTapMusicDone = true; musicPausedByBackground = false; }
   } else {
     stopTrackAudio(true);
     if(!audio){
@@ -1076,6 +1082,7 @@ function startCurrentTrack(silentFail){
       audio = new AC();
     }
     if(audio.resume) audio.resume();
+    musicPausedByBackground = false;
     clearTimeout(musicTimer);
     musicTick();
   }
@@ -1104,13 +1111,29 @@ function changeTrack(delta){
   if(musicOn) startCurrentTrack();
   toast((musicOn ? "Memutar: " : "Lagu dipilih: ") + TRACKS[trackIndex].title);
 }
+/* pindah aplikasi/tab: musik pause otomatis dan tidak nyala sendiri saat balik.
+   Musik baru lanjut kalau user tap lagi (di mana saja atau tombol Putar). */
+function pauseMusicForBackground(){
+  if(!musicOn) return;
+  musicOn = false;
+  musicPausedByBackground = true;
+  clearTimeout(musicTimer);
+  stopTrackAudio(false);
+  if(audio && audio.suspend) audio.suspend();
+  renderMusic();
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden || document.visibilityState === "hidden") pauseMusicForBackground();
+});
+window.addEventListener("pagehide", pauseMusicForBackground);
+window.addEventListener("blur", pauseMusicForBackground);
 $("musicBtn").addEventListener("click", toggleMusic);
 $("musicPauseBtn").addEventListener("click", toggleMusic);
 /* tap pertama di mana saja langsung memutar musik, tanpa mengganggu katalog/cart */
 var firstTapMusicDone = false;
 var firstTapAttemptAt = 0;
 function startMusicFirstTap(e){
-  if(firstTapMusicDone || musicOn) return;
+  if(musicOn || (firstTapMusicDone && !musicPausedByBackground)) return;
   if(e && e.target && e.target.closest && e.target.closest("#musicBtn,#musicPauseBtn")) return;
   var now = Date.now();
   /* iOS: pointerdown/touchstart kadang belum dihitung aktivasi audio.
