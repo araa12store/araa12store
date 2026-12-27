@@ -602,9 +602,10 @@ footer{color:#7E8A83}
     <button class="closebtn" data-close aria-label="Tutup">✕</button>
   </div>
   <div style="height:14px"></div>
-  <div id="cartItems"></div><div class="field"><label for="buyerName">Nama kamu</label><input id="buyerName" placeholder="Contoh: Kak Dimas" autocomplete="name"></div><div class="field"><label for="buyerWa">Nomor WhatsApp</label><input id="buyerWa" placeholder="Contoh: 08xxxxxxxxxx" inputmode="tel" autocomplete="tel"></div>
+  <div id="cartItems"></div><div class="field"><label for="buyerName">Nama kamu *</label><input id="buyerName" placeholder="Contoh: Kak Dimas" autocomplete="name"></div><div class="field"><label for="buyerWa">Nomor WhatsApp *</label><input id="buyerWa" placeholder="Contoh: 08xxxxxxxxxx" inputmode="tel" autocomplete="tel"></div>
   <div class="totalrow"><span>Total estimasi</span><b id="cartTotal">Rp0</b></div>
-  <button class="btn btn-red wide" id="checkoutBtn">Checkout via WhatsApp</button>
+  <div class="result" id="checkoutWarn" role="alert" hidden></div>
+  <button class="btn btn-red wide" id="checkoutBtn" type="button">Checkout via WhatsApp</button>
   <p class="hint">Admin cek stok dulu, jangan bayar sebelum dikonfirmasi. Pembayaran diverifikasi dari mutasi masuk.</p>
 </div>
 
@@ -942,18 +943,51 @@ function renderCart(){
   $("cartTotal").textContent = rp(cartSum());
 }
 $("cartBtn").addEventListener("click", function(){ renderCart(); openSheet("cartSheet"); });
+["buyerName","buyerWa"].forEach(function(id){
+  $(id).addEventListener("input", function(){
+    this.style.borderColor=""; this.removeAttribute("aria-invalid");
+    var w=$("checkoutWarn"); if(w) w.hidden=true;
+  });
+});
 $("checkoutBtn").addEventListener("click", function(){
-  if(!cart.length){ toast("Keranjang masih kosong"); return; }
-  var btn=this, buyerName=$("buyerName").value.trim(), buyerWa=$("buyerWa").value.trim();
+  var btn=this, warn=$("checkoutWarn"), nameEl=$("buyerName"), waEl=$("buyerWa");
+  var buyerName=nameEl.value.trim(), buyerWa=waEl.value.trim();
+  function fail(msg, el){
+    if(warn){ warn.textContent=msg; warn.hidden=false; }
+    toast(msg);
+    if(el){ el.style.borderColor="#EF4444"; el.setAttribute("aria-invalid","true");
+      try{ el.scrollIntoView({behavior:"smooth",block:"center"}); }catch(e){}
+      setTimeout(function(){ try{ el.focus(); }catch(e){} }, 250);
+    }
+  }
+  if(!cart.length){ fail("Keranjang masih kosong — pilih produk dulu ya."); return; }
+  var waDigits=buyerWa.replace(/\D/g,"");
+  if(!buyerName && waDigits.length<9){ nameEl.style.borderColor="#EF4444"; waEl.style.borderColor="#EF4444"; fail("Isi nama dan nomor WhatsApp kamu dulu ya, baru bisa checkout.", nameEl); return; }
+  if(!buyerName){ fail("Isi nama kamu dulu ya, baru bisa checkout.", nameEl); return; }
+  if(waDigits.length<9){ fail("Isi nomor WhatsApp yang aktif dulu ya (minimal 9 digit), buat admin hubungi kamu.", waEl); return; }
+  if(warn) warn.hidden=true;
   var lines = ["Halo Ansel Store, aku mau order:", ""];
   cart.forEach(function(it,i){ lines.push((i+1)+". "+it.label+" — "+it.detail+" x"+it.qty+" = "+rp(it.price*it.qty)); });
-  lines.push("", "Total estimasi: "+rp(cartSum()), "(tolong cek stok dulu ya sebelum aku bayar)");
-  function go(code){ if(code) lines.splice(1,0,"Kode order: "+code); if(buyerName) lines.push("Nama: "+buyerName); window.open(waLink(lines.join("\n")), "_blank"); btn.disabled=false; }
+  lines.push("", "Total estimasi: "+rp(cartSum()), "(tolong cek stok dulu ya sebelum aku bayar)", "", "Nama: "+buyerName, "Nomor WA: "+buyerWa);
+  /* Buka tab SEKARANG selagi masih klik user: window.open setelah fetch
+     diblokir Safari iPhone, makanya checkout dulu diam saja. */
+  var waWin=null;
+  try{ waWin=window.open("", "_blank"); }catch(e){}
+  var went=false;
+  function go(code){
+    if(went) return; went=true;
+    if(code) lines.splice(1,0,"Kode order: "+code);
+    var url=waLink(lines.join("\n"));
+    btn.disabled=false; btn.textContent="Checkout via WhatsApp";
+    if(waWin && !waWin.closed){ try{ waWin.location.href=url; return; }catch(e){} }
+    window.location.href=url; /* popup diblokir: buka WA di tab ini, jangan diam */
+  }
   if(!sbReady()){ go(null); return; }
   btn.disabled=true; btn.textContent="Menyimpan order...";
-  sbRpc("buat_order_ansel",{p_buyer_name:buyerName||null,p_buyer_wa:buyerWa||null,p_items:cart,p_total:cartSum()})
-    .then(function(d){ btn.textContent="Checkout via WhatsApp"; go(d && d[0] && d[0].order_code); })
-    .catch(function(){ btn.textContent="Checkout via WhatsApp"; go(null); });
+  var timer=setTimeout(function(){ go(null); }, 6000); /* Supabase lambat: tetap lanjut WA */
+  sbRpc("buat_order_ansel",{p_buyer_name:buyerName,p_buyer_wa:buyerWa,p_items:cart,p_total:cartSum()})
+    .then(function(d){ clearTimeout(timer); go(d && d[0] && d[0].order_code); })
+    .catch(function(){ clearTimeout(timer); go(null); });
 });
 
 /* ---------- jasa ---------- */
