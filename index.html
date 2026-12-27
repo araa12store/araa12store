@@ -107,7 +107,7 @@ h2{font-family:Sora,sans-serif;font-size:24px;margin:0}
 .pcard{border:0;text-align:left;border-radius:var(--r);padding:16px 14px;color:var(--ink);min-height:168px;
   background:linear-gradient(180deg,#FFFFFF,var(--card2));box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
 .pcard:active{transform:scale(.98)}
-.tile{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
+.tile svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.tile svg .fill{fill:#fff;stroke:none}.tile{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;
   font-family:Sora,sans-serif;font-weight:800;font-size:19px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px rgba(0,0,0,.22)}
 .pcard b{font-size:16.5px;line-height:1.25}
 .pcard .cat{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -786,6 +786,35 @@ var PRODUCTS = [
  {id:"expressvpn", name:"ExpressVPN", cat:"AI", ini:"EV", color:"#da3940", desc:"VPN premium.", vars:[v("1 bulan","Cek stok dulu",25000)]},
  {id:"hmavpn", name:"HMA VPN", cat:"AI", ini:"HMA", color:"#f39c12", desc:"VPN premium.", vars:[v("1 bulan","Cek stok dulu",20000)]}
 ];
+
+var ICONS={
+netflix:'<path class="fill" d="M7 3h4l2 14V3h4v18h-4l-2-14v14H7z"/>',
+spotify:'<circle cx="12" cy="12" r="9"/><path d="M8 10c3-1 6-1 8 1M8 13c2.5-.8 5-.6 7 .8M8.5 16c2-.6 4-.4 5.5.6"/>',
+youtube:'<rect x="3" y="6" width="18" height="12" rx="4"/><path class="fill" d="M10 9l6 3-6 3z"/>',
+disney:'<path d="M5 20c6-1 13-7 14-15-4 2-6 5-6 8 3-3 7-3 8 0-3 4-10 7-16 7z"/><path d="M18 3l.7 2L21 6l-2.3.7L18 9l-.7-2.3L15 6l2.3-1z"/>',
+hbo:'<path d="M5 5v14M19 5v14M5 12h14"/>',
+prime:'<path d="M5 8c5 5 10 6 15 2M17 6l3 4-5 1"/><path d="M8 5h8"/>',
+wetv:'<path d="M4 7l4 10 4-7 4 7 4-10"/>',
+iqiyi:'<circle cx="12" cy="12" r="8"/><path class="fill" d="M10 8l7 4-7 4z"/>',
+bstation:'<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M8 3l4 4 4-4"/><circle cx="9" cy="12" r="1" class="fill"/><circle cx="15" cy="12" r="1" class="fill"/><path d="M9 16c2 1 4 1 6 0"/>',
+viu:'<path d="M5 4l7 16 7-16"/>',
+vidio:'<circle cx="12" cy="12" r="9"/><path class="fill" d="M10 8l7 4-7 4z"/>',
+applemusic:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
+canva:'<path d="M16 4c3 3 3 7 0 10s-8 5-11 2c-2-2 0-6 4-8 3-2 6-2 7-4z"/><circle cx="10" cy="14" r="2"/>',
+capcut:'<circle cx="7" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><path d="M9.5 9.5L20 19M9.5 14.5L20 5"/>',
+meitu:'<circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+wink:'<path d="M4 12c3-5 13-5 16 0-3 5-13 5-16 0z"/><circle cx="12" cy="12" r="3"/><path d="M5 5l2 2M19 5l-2 2"/>',
+remini:'<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="16" cy="9" r="1.5"/>',
+alight:'<path d="M6 20L12 4l6 16M8.5 14h7"/>',
+youku:'<path class="fill" d="M7 4l13 8-13 8z"/>',
+gemini:'<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>',
+duolingo:'<ellipse cx="12" cy="13" rx="7" ry="8"/><circle cx="9" cy="11" r="1.4" class="fill"/><circle cx="15" cy="11" r="1.4" class="fill"/><path d="M10 15h4l-2 2z"/>',
+getcontact:'<circle cx="11" cy="8" r="4"/><path d="M4 21c1-4 13-4 14 0M18 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
+zoom:'<rect x="3" y="7" width="13" height="10" rx="3"/><path d="M16 11l5-3v8l-5-3"/>',
+expressvpn:'<path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+hmavpn:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'
+};
+function productIcon(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[p.id]||'<path class="fill" d="M7 4l13 8-13 8z"/>')+'</svg>'; }
 var FEATURED = ["netflix","spotify","capcut","canva"];
 
 var JASA = [
@@ -835,7 +864,7 @@ document.querySelectorAll("[data-goto-close]").forEach(function(b){
 function minPrice(p){ return Math.min.apply(null, p.vars.map(function(x){return x.price;})); }
 function cardHTML(p){
   return '<button class="pcard" data-product="'+p.id+'" aria-label="Lihat varian '+p.name+'">'
-    + '<span class="tile" style="background:'+p.color+'">'+p.ini+'</span>'
+    + '<span class="tile" style="background:'+p.color+'">'+productIcon(p)+'</span>'
     + '<b>'+p.name+'</b><span class="cat">'+p.cat+'</span>'
     + '<span class="tag">Cek stok dulu</span>'
     + '<span class="price"><small>Mulai dari</small>'+rp(minPrice(p))+'</span></button>';
@@ -900,7 +929,7 @@ document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeShee
 function openProduct(id){
   curProduct = PRODUCTS.filter(function(p){return p.id===id;})[0];
   curVariant = 0; curQty = 1;
-  $("sheetTile").textContent = curProduct.ini;
+  $("sheetTile").innerHTML = productIcon(curProduct);
   $("sheetTile").style.background = curProduct.color;
   $("sheetName").textContent = curProduct.name;
   $("sheetCat").textContent = curProduct.cat + " · cek stok dulu ke admin";
