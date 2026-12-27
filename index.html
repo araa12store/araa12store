@@ -597,7 +597,7 @@ footer{color:#7E8A83}
     <button class="closebtn" data-close aria-label="Tutup">✕</button>
   </div>
   <div style="height:14px"></div>
-  <div id="cartItems"></div>
+  <div id="cartItems"></div><div class="field"><label for="buyerName">Nama kamu</label><input id="buyerName" placeholder="Contoh: Kak Dimas" autocomplete="name"></div><div class="field"><label for="buyerWa">Nomor WhatsApp</label><input id="buyerWa" placeholder="Contoh: 08xxxxxxxxxx" inputmode="tel" autocomplete="tel"></div>
   <div class="totalrow"><span>Total estimasi</span><b id="cartTotal">Rp0</b></div>
   <button class="btn btn-red wide" id="checkoutBtn">Checkout via WhatsApp</button>
   <p class="hint">Admin cek stok dulu, jangan bayar sebelum dikonfirmasi. Pembayaran diverifikasi dari mutasi masuk.</p>
@@ -630,11 +630,11 @@ footer{color:#7E8A83}
   <div style="height:14px"></div>
   <form id="orderForm">
     <div class="field"><label for="orderCode">Kode order</label>
-      <input id="orderCode" placeholder="Contoh: SS-0001" autocomplete="off"></div>
+      <input id="orderCode" placeholder="Contoh: AS-1A2B3C4D" autocomplete="off"></div>
     <button class="btn btn-red wide" type="submit" style="margin-top:0">Cek Status</button>
   </form>
   <div class="result" id="orderResult" hidden style="background:#FEF08A;border-color:#FACC15;color:#713F12"></div>
-  <p class="hint">Status dicek admin manual di WhatsApp biar nggak salah info.</p>
+  <p class="hint">Status dicek otomatis dari kode order kamu.</p>
 </div>
 
 
@@ -648,13 +648,13 @@ footer{color:#7E8A83}
   <div style="height:14px"></div>
   <form id="accountForm">
     <div class="field"><label for="accountCode">Kode akun / kode order</label>
-      <input id="accountCode" placeholder="Contoh: SS-0001" autocomplete="off"></div>
+      <input id="accountCode" placeholder="Contoh: AS-1A2B3C4D" autocomplete="off"></div>
     <div class="field"><label for="accountWa">Nomor WhatsApp waktu order</label>
       <input id="accountWa" placeholder="Contoh: 08xxxxxxxxxx" inputmode="tel" autocomplete="tel"></div>
     <button class="btn btn-red wide" type="submit" style="margin-top:0">Cek Akun</button>
   </form>
   <div class="result" id="accountResult" hidden></div>
-  <p class="hint">Jangan isi password akun di sini — cukup kode order, admin cek manual lewat WhatsApp.</p>
+  <p class="hint">Jangan isi password akun di sini — cukup kode order dan nomor WA waktu order.</p>
 </div>
 
 <!-- klaim garansi sheet -->
@@ -671,7 +671,7 @@ footer{color:#7E8A83}
     <div class="field"><label for="wApp">Aplikasi / produk</label>
       <input id="wApp" placeholder="Contoh: Netflix Premium" autocomplete="off"></div>
     <div class="field"><label for="wCode">Kode order (kalau ada)</label>
-      <input id="wCode" placeholder="Contoh: SS-0001" autocomplete="off"></div>
+      <input id="wCode" placeholder="Contoh: AS-1A2B3C4D" autocomplete="off"></div>
     <div class="field"><label for="wText">Kendalanya apa?</label>
       <textarea id="wText" placeholder="Contoh: akun nggak bisa login sejak tadi malam..."></textarea></div>
     <button class="btn btn-red wide" type="submit" style="margin-top:0">Siapkan Klaim</button>
@@ -684,6 +684,32 @@ footer{color:#7E8A83}
 
 <script>
 var WA = "62895343134885";
+/* Supabase Ansel Store: anon public key aman di web karena dilindungi RLS/RPC.
+   Isi SUPABASE_ANON_KEY dari Project Settings > API. Jangan pernah isi service_role. */
+var SUPABASE_URL = "https://idyaqbbkissgenrkhryb.supabase.co";
+var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlkeWFxYmJraXNzZ2VucmtocnliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNzMzNjIsImV4cCI6MjExMzk0OTM2Mn0.PglNACjW9cRyvxlL_ddUrpD0AB0vpctnTTpAga7mtzc";
+function sbReady(){ return !!(SUPABASE_URL && SUPABASE_ANON_KEY); }
+function sbFetch(path, opts){
+  opts = opts || {}; opts.headers = Object.assign({"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json"}, opts.headers||{});
+  return fetch(SUPABASE_URL + path, opts).then(function(r){
+    return r.text().then(function(t){ var d=null; try{d=t?JSON.parse(t):null;}catch(e){} if(!r.ok) throw new Error((d&&d.message)||("HTTP "+r.status)); return d; });
+  });
+}
+function sbRpc(fn, body){ return sbFetch("/rest/v1/rpc/"+fn,{method:"POST",body:JSON.stringify(body||{})}); }
+function loadSupabaseProducts(){
+  if(!sbReady()) return;
+  sbFetch("/rest/v1/products?select=name,category,price,stock,active,sort&active=eq.true&order=sort.asc").then(function(rows){
+    if(!rows || !rows.length) return; /* kosong: tetap katalog lokal */
+    rows.forEach(function(row){
+      var found=null; PRODUCTS.forEach(function(x){ if(x.name.toLowerCase()===String(row.name||"").toLowerCase()) found=x; });
+      if(found){ if(row.price>0) found.vars[0].price=row.price; if(row.category) found.cat=row.category; }
+      else if(row.name && row.price>0){ PRODUCTS.push({id:"sb-"+PRODUCTS.length,name:row.name,cat:row.category||"Semua",ini:row.name.slice(0,2),color:"#0F766E",desc:"Cek stok dulu ke admin ya.",vars:[v("1 bulan",row.stock||"Cek stok dulu",row.price)]}); }
+    });
+    renderFeatured(); renderCatalog();
+  }).catch(function(){ /* gagal: fallback katalog lokal */ });
+}
+function checkOrderRpc(code, wa){ return sbRpc("cek_order_ansel",{p_code:code,p_wa:wa||null}); }
+
 function rp(n){ return "Rp" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
 function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
 
@@ -897,13 +923,16 @@ function renderCart(){
 $("cartBtn").addEventListener("click", function(){ renderCart(); openSheet("cartSheet"); });
 $("checkoutBtn").addEventListener("click", function(){
   if(!cart.length){ toast("Keranjang masih kosong"); return; }
+  var btn=this, buyerName=$("buyerName").value.trim(), buyerWa=$("buyerWa").value.trim();
   var lines = ["Halo Ansel Store, aku mau order:", ""];
-  cart.forEach(function(it,i){
-    lines.push((i+1)+". "+it.label+" — "+it.detail+" x"+it.qty+" = "+rp(it.price*it.qty));
-  });
-  lines.push("", "Total estimasi: "+rp(cartSum()),
-    "(tolong cek stok dulu ya sebelum aku bayar)");
-  window.open(waLink(lines.join("\n")), "_blank");
+  cart.forEach(function(it,i){ lines.push((i+1)+". "+it.label+" — "+it.detail+" x"+it.qty+" = "+rp(it.price*it.qty)); });
+  lines.push("", "Total estimasi: "+rp(cartSum()), "(tolong cek stok dulu ya sebelum aku bayar)");
+  function go(code){ if(code) lines.splice(1,0,"Kode order: "+code); if(buyerName) lines.push("Nama: "+buyerName); window.open(waLink(lines.join("\n")), "_blank"); btn.disabled=false; }
+  if(!sbReady()){ go(null); return; }
+  btn.disabled=true; btn.textContent="Menyimpan order...";
+  sbRpc("buat_order_ansel",{p_buyer_name:buyerName||null,p_buyer_wa:buyerWa||null,p_items:cart,p_total:cartSum()})
+    .then(function(d){ btn.textContent="Checkout via WhatsApp"; go(d && d[0] && d[0].order_code); })
+    .catch(function(){ btn.textContent="Checkout via WhatsApp"; go(null); });
 });
 
 /* ---------- jasa ---------- */
@@ -933,9 +962,12 @@ $("accountForm").addEventListener("submit", function(e){
   var code = $("accountCode").value.trim(), wa = $("accountWa").value.trim(), r = $("accountResult");
   r.hidden = false;
   if(!code){ r.textContent = "Isi kode akun / kode ordernya dulu ya."; return; }
-  r.innerHTML = "Kode <b>"+escHtml(code)+"</b> dicek admin manual di WhatsApp ya. "
-    + "Biar masa aktif akunmu akurat, tanya admin langsung: "
-    + '<a href="'+waLink("Halo Ansel Store, mau cek akun saya dong. Kode order: "+code+(wa ? "\nNomor WA waktu order: "+wa : ""))+'" target="_blank" rel="noopener" style="font-weight:800;color:#FACC15">Cek via WhatsApp ›</a>';
+  if(!sbReady()){ r.innerHTML="Cek otomatis belum aktif, tanya admin ya: "+'<a href="'+waLink("Halo Ansel Store, mau cek akun saya dong. Kode order: "+code)+'" target="_blank" rel="noopener" style="font-weight:800;color:#FACC15">Cek via WhatsApp ›</a>'; return; }
+  r.textContent="Mengecek...";
+  checkOrderRpc(code,wa).then(function(d){
+    if(!d||!d.length){ r.textContent="Kode tidak ditemukan atau nomor WA tidak cocok."; return; }
+    var o=d[0]; r.innerHTML="Kode <b>"+escHtml(o.order_code)+"</b><br>Status: <b>"+escHtml(o.status||"-")+"</b>"+(o.account_label?"<br>Akun: "+escHtml(o.account_label):"")+(o.expires_at?"<br>Masa aktif sampai: "+escHtml(String(o.expires_at).slice(0,10)):"<br>Masa aktif belum diisi admin.");
+  }).catch(function(){ r.textContent="Gagal cek otomatis, coba lagi atau tanya admin di WhatsApp."; });
 });
 $("warrantyForm").addEventListener("submit", function(e){
   e.preventDefault();
@@ -952,9 +984,12 @@ $("orderForm").addEventListener("submit", function(e){
   var r = $("orderResult");
   r.hidden = false;
   if(!code){ r.textContent = "Isi kode ordernya dulu ya."; return; }
-  r.innerHTML = "Kode <b>"+escHtml(code)+"</b> dicek admin manual di WhatsApp ya. "
-    + "Tanya admin langsung biar statusnya akurat: "
-    + '<a href="'+waLink("Halo Ansel Store, mau cek status order "+code+" dong.")+'" target="_blank" rel="noopener" style="font-weight:800;color:#FACC15">Cek via WhatsApp ›</a>';
+  if(!sbReady()){ r.innerHTML="Cek otomatis belum aktif, tanya admin ya: "+'<a href="'+waLink("Halo Ansel Store, mau cek status order "+code+" dong.")+'" target="_blank" rel="noopener" style="font-weight:800;color:#FACC15">Cek via WhatsApp ›</a>'; return; }
+  r.textContent="Mengecek...";
+  checkOrderRpc(code,null).then(function(d){
+    if(!d||!d.length){ r.textContent="Kode order tidak ditemukan."; return; }
+    var o=d[0]; r.innerHTML="Kode <b>"+escHtml(o.order_code)+"</b><br>Status: <b>"+escHtml(o.status||"-")+"</b><br>Total: "+rp(o.total||0);
+  }).catch(function(){ r.textContent="Gagal cek otomatis, coba lagi atau tanya admin di WhatsApp."; });
 });
 /* filter testimoni: masih kosong jujur untuk semua kategori */
 document.querySelectorAll("[data-testi-filter]").forEach(function(btn){
@@ -1156,6 +1191,7 @@ renderChips();
 renderCatalog();
 renderJasa();
 renderCart();
+loadSupabaseProducts();
 </script>
 </body>
 </html>
