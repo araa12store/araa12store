@@ -628,7 +628,7 @@ footer{color:#7E8A83}
           <h3 id="adminHello">Halo Admin</h3>
           <p class="sub" id="adminSummary">Memuat data toko...</p>
           <div class="admin-grid">
-            <button type="button" class="admin-save" id="adminNotifBtn" style="margin-top:0">Aktifkan Notif Order</button>
+            <button type="button" class="admin-save" id="adminNotifBtn" onclick="aktifkanNotifHP()" style="margin-top:0">Aktifkan Notif Order HP</button>
             <button type="button" class="admin-save" id="adminLogoutBtn" style="margin-top:0;background:#7F1D1D">Keluar</button>
           </div>
           <p class="admin-meta">Notif order baru dicek otomatis tiap 30 detik selama panel ini terbuka / admin sudah login di HP ini. Kalau izin notif diaktifkan, HP juga bunyi walau lagi buka halaman lain di web ini.</p>
@@ -1580,5 +1580,6 @@ if(location.hash==="#admin"){ goto("admin"); }
 
 function kirimKonsul(){var t=document.getElementById('konsulToko').value||'-';var j=document.getElementById('konsulJenis').value;var b=document.getElementById('konsulBudget').value||'-';var msg='Halo Ansel Store, aku mau konsultasi jasa web.\n\nTokoku: '+t+'\nJenis web yang dicari: '+j+'\nBudget: '+b+'\n\nDibantu pilihkan paket yang pas ya kak.';window.open('https://wa.me/62895343134885?text='+encodeURIComponent(msg),'_blank');}
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script><script>window.aktifkanNotifHP=async function(){try{if(!('Notification' in window)){alert('HP ini belum mendukung notif web.');return;}var izin=await Notification.requestPermission();if(izin!=='granted'){alert('Izin notif belum diberikan.');return;}if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyA0y972hSAcxmIhQSTWjR3-aMgQaHJtLJg",authDomain:"ansel-store.firebaseapp.com",projectId:"ansel-store",storageBucket:"ansel-store.firebasestorage.app",messagingSenderId:"776128234467",appId:"1:776128234467:web:47e7f0b8aea0d63f23d6d6"});var reg=await navigator.serviceWorker.register('./firebase-messaging-sw.js');var token=await firebase.messaging().getToken({vapidKey:'BL9fE6C8bD_9m8F_t16QIc8HxvbFG452A3xUwp9OsW3NL0V1GzVgtnd6jnyYqjbtSI39Od_0FsSHCl1QWtLglkk',serviceWorkerRegistration:reg});localStorage.setItem('ansel_fcm_token',token);alert('Notif HP aktif di perangkat ini.');}catch(e){alert('Notif belum bisa aktif: '+e.message);}};</script>
 </body>
 </html>
