@@ -599,6 +599,7 @@ footer{color:#7E8A83}
       <div class="sec-head"><h2>Jasa Web &amp; Digital</h2></div>
       <p class="sec-sub">Selain aplikasi premium, Ansel Store juga terima jasa bikin web dan konten. Tap <b>+ Keranjang</b> atau langsung chat admin.</p>
       <div id="jasaList"></div>
+      <div class="formcard" style="margin-top:14px"><h3>Konsultasi Jasa Web</h3><p class="sec-sub">Tanya-tanya dulu boleh, gratis. Ceritain tokomu, nanti dibantu pilihkan paket yang pas.</p><div class="field"><label>Nama tokomu</label><input id="konsulToko" placeholder="Contoh: Warung Kopi Senja"></div><div class="field"><label>Jenis web yang dicari</label><select id="konsulJenis"><option>Web Toko Online</option><option>Rekapan Seller</option><option>Monitoring Kerja</option><option>Google Sheet</option><option>Lainnya</option></select></div><div class="field"><label>Budget</label><input id="konsulBudget" placeholder="Contoh: 50 ribu"></div><button class="btn btn-red wide" type="button" onclick="kirimKonsul()">Buka WA, Kirim Pesan Ini</button><p class="sec-sub">Preview saja tidak mengirim apa pun. Pesan baru benar-benar terkirim kalau kamu tap tombol di atas.</p></div>
       <p class="notice"><b>Web toko online</b> contohnya ya kayak web ini — katalog, keranjang, checkout WhatsApp, menu bawah gaya aplikasi. Cocok buat warung, toko, dan UMKM.</p>
     </section>
   </div>
@@ -1576,6 +1577,7 @@ $("adminNotifBtn").addEventListener("click",function(){
 if(adminSession){ adminShowPanel(); }
 if(location.hash==="#admin"){ goto("admin"); }
 
+function kirimKonsul(){var t=document.getElementById('konsulToko').value||'-';var j=document.getElementById('konsulJenis').value;var b=document.getElementById('konsulBudget').value||'-';var msg='Halo Ansel Store, aku mau konsultasi jasa web.\n\nTokoku: '+t+'\nJenis web yang dicari: '+j+'\nBudget: '+b+'\n\nDibantu pilihkan paket yang pas ya kak.';window.open('https://wa.me/62895343134885?text='+encodeURIComponent(msg),'_blank');}
 </script>
 </body>
 </html>
