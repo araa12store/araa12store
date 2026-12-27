@@ -327,6 +327,7 @@ h2{color:#fff;border-left:6px solid #FACC15}
 .club-card p{color:#B9C4BE}
 .stamp{border-color:rgba(250,204,21,.65);color:#FDE047;background:#0E100F}
 .stamp.free{background:#FACC15;color:#050505}
+.stamp.filled{background:#FACC15;color:#050505;border-style:solid;box-shadow:0 0 0 4px rgba(250,204,21,.15)}
 .field label{color:#F5F5F0}
 .field input,.field textarea,.field select{background:#0A0C0B;color:#fff;border:1.5px solid #333A36}
 .field input::placeholder,.field textarea::placeholder{color:#7E8A83}
@@ -525,17 +526,21 @@ footer{color:#7E8A83}
       <div class="club-card">
         <h3>Kartu Stamp Kamu</h3>
         <p>Belanja minimal Rp20.000 dapat 1 stamp. 4 stamp diskon 5%, 10 stamp gratis random aplikasi premium.</p>
-        <div class="stamps" aria-label="10 kotak stamp, masih kosong">
+        <div class="stamps" id="stampGrid" aria-label="10 kotak stamp">
           <div class="stamp">1</div><div class="stamp">2</div><div class="stamp">3</div><div class="stamp">4</div>
           <div class="stamp">5</div><div class="stamp">6</div><div class="stamp">7</div><div class="stamp">8</div>
           <div class="stamp">9</div>
           <div class="stamp free">GRATIS</div>
         </div>
-        <p style="margin:18px 0 0">Stamp dicatat admin tiap order selesai — tanya admin buat cek stamp kamu.</p>
+        <p style="margin:18px 0 0">Stamp otomatis dari order selesai minimal Rp20.000. Cek pakai nomor WhatsApp waktu order.</p>
+        <div class="field" style="margin-top:16px"><label for="stampWa">Nomor WhatsApp waktu order</label>
+          <input id="stampWa" placeholder="Contoh: 08xxxxxxxxxx" inputmode="tel" autocomplete="tel"></div>
+        <button class="btn btn-red wide" id="cekStampBtn" type="button">Cek Stamp Saya</button>
+        <div class="result" id="stampResult" hidden></div>
       </div>
       <div class="steps" style="margin-top:16px">
         <div class="step"><span class="no">1</span><div><b>Order seperti biasa</b><p>Pilih aplikasi di katalog, checkout lewat WhatsApp.</p></div></div>
-        <div class="step"><span class="no">2</span><div><b>Dapat stamp</b><p>Belanja minimal Rp20.000, admin catat 1 stamp atas nama / nomor WA kamu.</p></div></div>
+        <div class="step"><span class="no">2</span><div><b>Dapat stamp</b><p>Belanja minimal Rp20.000 dan order selesai, 1 stamp otomatis masuk ke nomor WA kamu.</p></div></div>
         <div class="step"><span class="no">3</span><div><b>Tukar stamp</b><p>4 stamp diskon 5%, 10 stamp gratis random aplikasi premium.</p></div></div>
       </div>
     </section>
@@ -709,6 +714,21 @@ function loadSupabaseProducts(){
   }).catch(function(){ /* gagal: fallback katalog lokal */ });
 }
 function checkOrderRpc(code, wa){ return sbRpc("cek_order_ansel",{p_code:code,p_wa:wa||null}); }
+function cekStamp(){
+  var wa=($("stampWa").value||"").trim(), box=$("stampResult");
+  if(wa.replace(/\D/g,"").length<9){ toast("Isi nomor WhatsApp dulu ya"); return; }
+  box.hidden=false; box.textContent="Lagi cek stamp kamu...";
+  sbRpc("cek_stamp_ansel",{p_wa:wa}).then(function(rows){
+    var r=(rows&&rows[0])||{stamp_count:0,total_orders:0};
+    var n=parseInt(r.stamp_count||0,10), cells=document.querySelectorAll("#stampGrid .stamp");
+    cells.forEach(function(c,i){ c.classList.toggle("filled", i<Math.min(n,10)); });
+    var msg="Stamp kamu: "+n+" dari "+(r.total_orders||0)+" order selesai.";
+    if(n>=10) msg+=" Kamu sudah dapat gratis random aplikasi premium, chat admin buat klaim ya.";
+    else if(n>=4) msg+=" Kamu sudah dapat diskon 5%, tinggal "+(10-n)+" stamp lagi buat gratisan.";
+    else msg+=" Tinggal "+(4-n)+" stamp lagi buat diskon 5%.";
+    box.textContent=msg;
+  }).catch(function(){ box.textContent="Cek stamp belum bisa, coba lagi sebentar atau tanya admin ya."; });
+}
 
 function rp(n){ return "Rp" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
 function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
@@ -1191,6 +1211,7 @@ renderChips();
 renderCatalog();
 renderJasa();
 renderCart();
+$("cekStampBtn").addEventListener("click",cekStamp);
 loadSupabaseProducts();
 </script>
 </body>
