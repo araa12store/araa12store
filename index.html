@@ -399,6 +399,30 @@ footer{color:#7E8A83}
 .cb-icons .tile svg .fill{fill:#fff;stroke:none}
 .catalog-banner .cb-cta{display:inline-block;margin-top:12px;background:#0F766E;color:#fff;font-weight:800;font-size:15px;padding:11px 18px;border-radius:99px}
 @media (max-width:380px){.catalog-banner{gap:12px;padding:16px}.catalog-banner .cb-count{min-width:70px;padding:10px}.catalog-banner .cb-count b{font-size:28px}.catalog-banner .cb-text b{font-size:18px}}
+
+/* ===== Panel Admin Ansel Store ===== */
+.admin-link{background:none;border:0;color:#8A938E;font-size:13px;text-decoration:underline;cursor:pointer;padding:8px}
+.admin-badge{display:none;background:#E11D48;color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:800;margin-left:6px}
+.admin-badge.on{display:inline-block}
+.admin-card{background:#111512;border:1px solid #2E3531;border-radius:20px;padding:18px;margin:14px 0;color:#F5F5F0}
+.admin-card h3{margin:0 0 6px;font-size:19px}
+.admin-card .sub{color:#A8B3AD}
+.admin-tabs{display:flex;gap:9px;margin:14px 0}
+.admin-tabs button{flex:1;min-height:48px;border-radius:14px;border:1px solid #2E3531;background:#171A18;color:#F5F5F0;font-weight:800;font-size:15px}
+.admin-tabs button.on{background:#FACC15;color:#050505;border-color:#FACC15}
+.admin-row{background:#0B0E0C;border:1px solid #262C28;border-radius:16px;padding:14px;margin-bottom:12px}
+.admin-row b{font-size:16px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.admin-grid label{font-size:13px;font-weight:700;color:#A8B3AD;display:block}
+.admin-grid input,.admin-grid select{width:100%;margin-top:5px;padding:11px;border-radius:11px;border:1px solid #39423C;background:#171A18;color:#fff;font-size:15px;box-sizing:border-box}
+.admin-row .wide1{grid-column:1/-1}
+.admin-save{width:100%;min-height:46px;margin-top:12px;border:0;border-radius:13px;background:#0F766E;color:#fff;font-weight:800;font-size:15px}
+.admin-save:active{transform:scale(.98)}
+.admin-status-baru{color:#FACC15;font-weight:800}
+.admin-notif{background:#3B2F04;border:1px solid #FACC15;color:#FEF08A;border-radius:16px;padding:14px 16px;margin:14px 0;font-weight:700}
+.admin-meta{color:#A8B3AD;font-size:13.5px;margin-top:4px;line-height:1.5}
+.admin-items{font-size:14px;margin-top:8px;line-height:1.55}
+.admin-wa{color:#2DD4BF;font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
@@ -579,9 +603,59 @@ footer{color:#7E8A83}
     </section>
   </div>
 
+
+  <!-- ================= PANEL ADMIN (khusus pemilik toko) ================= -->
+  <div class="view" id="view-admin">
+    <section style="margin-top:24px" aria-label="Panel Admin Ansel Store">
+      <div class="sec-head"><h2>Panel Admin</h2></div>
+      <p class="sec-sub">Khusus pemilik Ansel Store. Ubah harga, stok, dan status order dari sini.</p>
+      <div class="admin-notif" id="adminNotif" hidden></div>
+
+      <form class="formcard" id="adminLoginForm">
+        <div class="field"><label for="adminEmail">Email admin</label>
+          <input id="adminEmail" type="email" placeholder="Email akun admin" autocomplete="username" required></div>
+        <div class="field"><label for="adminPass">Password admin</label>
+          <input id="adminPass" type="password" placeholder="Password akun admin" autocomplete="current-password" required></div>
+        <button class="btn btn-red wide" type="submit" style="margin-top:0">Login Admin</button>
+        <p class="hint">Login pakai akun admin yang dibuat di Supabase. Password tidak disimpan di web ini.</p>
+        <div class="result" id="adminLoginResult" hidden></div>
+      </form>
+
+      <div id="adminPanel" hidden>
+        <div class="admin-card">
+          <h3 id="adminHello">Halo Admin</h3>
+          <p class="sub" id="adminSummary">Memuat data toko...</p>
+          <div class="admin-grid">
+            <button type="button" class="admin-save" id="adminNotifBtn" style="margin-top:0">Aktifkan Notif Order</button>
+            <button type="button" class="admin-save" id="adminLogoutBtn" style="margin-top:0;background:#7F1D1D">Keluar</button>
+          </div>
+          <p class="admin-meta">Notif order baru dicek otomatis tiap 30 detik selama panel ini terbuka / admin sudah login di HP ini. Kalau izin notif diaktifkan, HP juga bunyi walau lagi buka halaman lain di web ini.</p>
+        </div>
+        <div class="admin-tabs" role="tablist" aria-label="Menu admin">
+          <button type="button" id="adminTabOrders" class="on">Order Masuk</button>
+          <button type="button" id="adminTabProducts">Harga &amp; Stok</button>
+        </div>
+        <div id="adminOrdersBox">
+          <button type="button" class="btn btn-light wide" id="adminRefreshOrders">Refresh Order</button>
+          <div style="height:12px"></div>
+          <div id="adminOrders"></div>
+        </div>
+        <div id="adminProductsBox" hidden>
+          <div class="admin-card">
+            <h3>Katalog di Database</h3>
+            <p class="sub">Harga di sini menimpa harga varian pertama produk itu di web. Stok: <b>cek</b> = cek stok dulu, <b>ready</b> = stok ready, <b>habis</b> = stok habis. Matikan "Tampil" buat menyembunyikan produk dari katalog.</p>
+            <button type="button" class="admin-save" id="adminSeedBtn">Isi / Samakan Katalog Awal (25 Aplikasi)</button>
+          </div>
+          <div id="adminProducts"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <footer>
     Ansel Store — aplikasi premium &amp; jasa web.<br>
-    Cek stok dulu ke admin sebelum bayar. Garansi replacement 1–3 hari.
+    Cek stok dulu ke admin sebelum bayar. Garansi replacement 1–3 hari.<br>
+    <button type="button" class="admin-link" data-goto="admin">Admin<span class="admin-badge" id="adminBadge">0</span></button>
   </footer>
 </main>
 
@@ -727,12 +801,13 @@ function sbFetch(path, opts){
 function sbRpc(fn, body){ return sbFetch("/rest/v1/rpc/"+fn,{method:"POST",body:JSON.stringify(body||{})}); }
 function loadSupabaseProducts(){
   if(!sbReady()) return;
-  sbFetch("/rest/v1/products?select=name,category,price,stock,active,sort&active=eq.true&order=sort.asc").then(function(rows){
+  sbFetch("/rest/v1/products?select=name,category,price,stock,active,sort&order=sort.asc").then(function(rows){
     if(!rows || !rows.length) return; /* kosong: tetap katalog lokal */
     rows.forEach(function(row){
       var found=null; PRODUCTS.forEach(function(x){ if(x.name.toLowerCase()===String(row.name||"").toLowerCase()) found=x; });
-      if(found){ if(row.price>0) found.vars[0].price=row.price; if(row.category) found.cat=row.category; }
-      else if(row.name && row.price>0){ PRODUCTS.push({id:"sb-"+PRODUCTS.length,name:row.name,cat:row.category||"Semua",ini:row.name.slice(0,2),color:"#0F766E",desc:"Cek stok dulu ke admin ya.",vars:[v("1 bulan",row.stock||"Cek stok dulu",row.price)]}); }
+      if(row.active===false){ if(found) PRODUCTS.splice(PRODUCTS.indexOf(found),1); return; }
+      if(found){ if(row.price>0) found.vars[0].price=row.price; if(row.category) found.cat=row.category; found.stock=row.stock||"cek"; }
+      else if(row.name && row.price>0){ PRODUCTS.push({id:"sb-"+PRODUCTS.length,name:row.name,cat:row.category||"Semua",ini:row.name.slice(0,2),color:"#0F766E",stock:row.stock||"cek",desc:"Cek stok dulu ke admin ya.",vars:[v("1 bulan","Cek stok dulu",row.price)]}); }
     });
     renderFeatured(); renderCatalog();
   }).catch(function(){ /* gagal: fallback katalog lokal */ });
@@ -843,7 +918,7 @@ function toast(msg){
 
 /* ---------- navigation ---------- */
 function goto(view){
-  ["beranda","katalog","club","jasa"].forEach(function(x){
+  ["beranda","katalog","club","jasa","admin"].forEach(function(x){
     $("view-"+x).classList.toggle("on", x===view);
   });
   document.querySelectorAll("[data-nav]").forEach(function(b){
@@ -867,7 +942,7 @@ function cardHTML(p){
   return '<button class="pcard" data-product="'+p.id+'" aria-label="Lihat varian '+p.name+'">'
     + '<span class="tile" style="background:'+p.color+'">'+productIcon(p)+'</span>'
     + '<b>'+p.name+'</b><span class="cat">'+p.cat+'</span>'
-    + '<span class="tag">Cek stok dulu</span>'
+    + '<span class="tag">'+(p.stock==="habis"?"Stok habis":(p.stock==="ready"?"Stok ready — cek admin":"Cek stok dulu"))+'</span>'
     + '<span class="price"><small>Mulai dari</small>'+rp(minPrice(p))+'</span></button>';
 }
 function bindCards(root){
@@ -1306,6 +1381,200 @@ renderJasa();
 renderCart();
 $("cekStampBtn").addEventListener("click",cekStamp);
 loadSupabaseProducts();
+
+/* ---------- Panel Admin: login Supabase Auth, harga/stok/status, notif order ---------- */
+var adminSession=null, adminOrdersCache=[], adminPollTimer=null;
+try{ adminSession=JSON.parse(localStorage.getItem("ansel_admin_session")||"null"); }catch(e){ adminSession=null; }
+function escHtml(x){ return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function adminSaveSession(d,email){
+  adminSession={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+((d.expires_in||3600)*1000),email:email||(d.user&&d.user.email)||""};
+  try{ localStorage.setItem("ansel_admin_session",JSON.stringify(adminSession)); }catch(e){}
+}
+function adminClearSession(){ adminSession=null; try{localStorage.removeItem("ansel_admin_session");}catch(e){} }
+function adminAuthFetch(path,body){
+  return fetch(SUPABASE_URL+path,{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)})
+    .then(function(r){ return r.text().then(function(t){ var d=null; try{d=t?JSON.parse(t):null;}catch(e){}
+      if(!r.ok) throw new Error((d&&(d.error_description||d.msg||d.message))||("HTTP "+r.status)); return d; }); });
+}
+function adminEnsureToken(){
+  if(!adminSession) return Promise.reject(new Error("Belum login"));
+  if(adminSession.expires_at && Date.now()<adminSession.expires_at-60000) return Promise.resolve(adminSession.access_token);
+  if(!adminSession.refresh_token) return Promise.reject(new Error("Sesi habis, login lagi ya"));
+  return adminAuthFetch("/auth/v1/token?grant_type=refresh_token",{refresh_token:adminSession.refresh_token})
+    .then(function(d){ adminSaveSession(d,adminSession.email); return adminSession.access_token; });
+}
+function adminFetch(path,opts){
+  opts=opts||{};
+  return adminEnsureToken().then(function(token){
+    opts.headers=Object.assign({"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+token,"Content-Type":"application/json","Prefer":"return=representation"},opts.headers||{});
+    return fetch(SUPABASE_URL+path,opts).then(function(r){
+      return r.text().then(function(t){ var d=null; try{d=t?JSON.parse(t):null;}catch(e){}
+        if(r.status===401){ adminClearSession(); adminShowLogin("Sesi admin habis, login lagi ya."); }
+        if(!r.ok) throw new Error((d&&(d.message||d.hint))||("HTTP "+r.status)); return d; });
+    });
+  });
+}
+function adminShowLogin(msg){
+  $("adminLoginForm").hidden=false; $("adminPanel").hidden=true;
+  if(msg){ var b=$("adminLoginResult"); b.hidden=false; b.textContent=msg; }
+}
+function adminShowPanel(){
+  $("adminLoginForm").hidden=true; $("adminPanel").hidden=false;
+  $("adminHello").textContent="Halo Admin"+(adminSession&&adminSession.email?" ("+adminSession.email+")":"");
+  adminLoadOrders(true); adminLoadProducts(); adminStartPolling();
+}
+function adminItemsText(items){
+  if(!Array.isArray(items)||!items.length) return "-";
+  return items.map(function(it){
+    var label=it.label||it.name||it.title||"Produk";
+    var detail=it.detail||it.variant||it.var||"";
+    return escHtml(label)+(detail?" — "+escHtml(detail):"")+" x"+(it.qty||1);
+  }).join("<br>");
+}
+var ADMIN_STATUSES=["baru","dicek","menunggu bayar","dibayar","diproses","selesai","batal","garansi"];
+function adminRenderOrders(rows){
+  adminOrdersCache=rows||[];
+  var baru=adminOrdersCache.filter(function(o){return (o.status||"baru")==="baru";}).length;
+  $("adminSummary").textContent=adminOrdersCache.length+" order terakhir • "+baru+" order baru belum dicek.";
+  var badge=$("adminBadge"); badge.textContent=baru; badge.classList.toggle("on",baru>0);
+  if(!adminOrdersCache.length){ $("adminOrders").innerHTML='<div class="admin-card"><h3>Belum ada order</h3><p class="sub">Order dari checkout web bakal muncul di sini.</p></div>'; return; }
+  $("adminOrders").innerHTML=adminOrdersCache.map(function(o){
+    var wa=String(o.buyer_wa||"").replace(/\D/g,""); if(wa.charAt(0)==="0") wa="62"+wa.slice(1);
+    var tgl=o.created_at?new Date(o.created_at).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+    var exp=o.expires_at?String(o.expires_at).slice(0,10):"";
+    var opts=ADMIN_STATUSES.map(function(st){ return '<option value="'+st+'"'+((o.status||"baru")===st?" selected":"")+'>'+st+'</option>'; }).join("");
+    return '<div class="admin-row" data-order-id="'+o.id+'">'
+      +'<b>'+escHtml(o.order_code||("Order #"+o.id))+'</b> <span class="'+((o.status||"baru")==="baru"?"admin-status-baru":"")+'">• '+escHtml(o.status||"baru")+'</span>'
+      +'<div class="admin-meta">'+escHtml(o.buyer_name||"Buyer")+' • '+tgl+' • Total <b>'+rp(o.total||0)+'</b>'
+      +(wa?' • <a class="admin-wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">Chat WA buyer</a>':"")+'</div>'
+      +'<div class="admin-items">'+adminItemsText(o.items)+'</div>'
+      +'<div class="admin-grid">'
+      +'<label>Status order<select class="ao-status">'+opts+'</select></label>'
+      +'<label>Masa aktif akun<input class="ao-exp" type="date" value="'+exp+'"></label>'
+      +'<label class="wide1">Label akun (buat Cek Akun buyer)<input class="ao-label" placeholder="Contoh: Netflix 1P1U" value="'+escHtml(o.account_label||"")+'"></label>'
+      +'</div>'
+      +'<button type="button" class="admin-save ao-save">Simpan Order Ini</button>'
+      +'<p class="admin-meta">Status "selesai" + total minimal Rp20.000 = stamp buyer otomatis nambah.</p></div>';
+  }).join("");
+  $("adminOrders").querySelectorAll(".ao-save").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var row=btn.closest("[data-order-id]"), id=row.getAttribute("data-order-id");
+      var exp=row.querySelector(".ao-exp").value;
+      btn.disabled=true; btn.textContent="Menyimpan...";
+      adminFetch("/rest/v1/orders?id=eq."+id,{method:"PATCH",body:JSON.stringify({
+        status:row.querySelector(".ao-status").value,
+        account_label:row.querySelector(".ao-label").value.trim()||null,
+        expires_at:exp?new Date(exp+"T23:59:59").toISOString():null
+      })}).then(function(){ toast("Order tersimpan"); adminLoadOrders(false); })
+      .catch(function(e){ toast("Gagal simpan: "+e.message); btn.disabled=false; btn.textContent="Simpan Order Ini"; });
+    });
+  });
+}
+function adminNotifyNewOrders(rows,first){
+  if(!rows||!rows.length) return;
+  var maxId=Math.max.apply(null,rows.map(function(o){return o.id||0;}));
+  var last=0; try{ last=parseInt(localStorage.getItem("ansel_admin_last_order")||"0",10)||0; }catch(e){}
+  if(first && !last){ try{localStorage.setItem("ansel_admin_last_order",String(maxId));}catch(e){} return; }
+  var fresh=rows.filter(function(o){return (o.id||0)>last;});
+  if(fresh.length){
+    var msg="Ada "+fresh.length+" order baru masuk! "+fresh.map(function(o){return o.order_code||("#"+o.id);}).join(", ");
+    var box=$("adminNotif"); box.hidden=false; box.textContent="🔔 "+msg+" Buka Panel Admin > Order Masuk ya.";
+    toast(msg);
+    if(window.Notification && Notification.permission==="granted"){
+      try{ new Notification("Ansel Store — Order Baru",{body:msg}); }catch(e){}
+    }
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){ var ctx=new AC(),osc=ctx.createOscillator(),g=ctx.createGain();
+        osc.frequency.value=880; g.gain.value=0.08; osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime+0.35); }
+    }catch(e){}
+  }
+  try{ localStorage.setItem("ansel_admin_last_order",String(Math.max(last,maxId))); }catch(e){}
+}
+function adminLoadOrders(first){
+  if(!adminSession) return Promise.resolve();
+  return adminFetch("/rest/v1/orders?select=*&order=created_at.desc&limit=50")
+    .then(function(rows){ adminNotifyNewOrders(rows,first); adminRenderOrders(rows); })
+    .catch(function(e){ if(adminSession) toast("Order gagal dimuat: "+e.message); });
+}
+function adminStartPolling(){
+  if(adminPollTimer) clearInterval(adminPollTimer);
+  adminPollTimer=setInterval(function(){ if(adminSession && !document.hidden) adminLoadOrders(false); },30000);
+}
+function adminRenderProducts(rows){
+  if(!rows||!rows.length){
+    $("adminProducts").innerHTML='<div class="admin-card"><h3>Katalog database masih kosong</h3><p class="sub">Tap tombol "Isi / Samakan Katalog Awal" di atas, nanti 25 aplikasi masuk dan bisa diubah harga/stoknya dari sini.</p></div>';
+    return;
+  }
+  $("adminProducts").innerHTML=rows.map(function(p){
+    var stocks=["cek","ready","habis"].map(function(st){ return '<option value="'+st+'"'+((p.stock||"cek")===st?" selected":"")+'>'+st+'</option>'; }).join("");
+    return '<div class="admin-row" data-product-id="'+p.id+'"><b>'+escHtml(p.name)+'</b>'
+      +'<div class="admin-meta">'+escHtml(p.category||"")+'</div>'
+      +'<div class="admin-grid">'
+      +'<label>Harga varian pertama (Rp)<input class="ap-price" type="number" min="0" step="500" inputmode="numeric" value="'+(p.price||0)+'"></label>'
+      +'<label>Stok<select class="ap-stock">'+stocks+'</select></label>'
+      +'<label class="wide1"><input class="ap-active" type="checkbox" style="width:auto;margin-right:8px"'+(p.active!==false?" checked":"")+'>Tampil di katalog web</label>'
+      +'</div><button type="button" class="admin-save ap-save">Simpan Harga / Stok</button></div>';
+  }).join("");
+  $("adminProducts").querySelectorAll(".ap-save").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var row=btn.closest("[data-product-id]"), id=row.getAttribute("data-product-id");
+      btn.disabled=true; btn.textContent="Menyimpan...";
+      adminFetch("/rest/v1/products?id=eq."+id,{method:"PATCH",body:JSON.stringify({
+        price:parseInt(row.querySelector(".ap-price").value||"0",10)||0,
+        stock:row.querySelector(".ap-stock").value,
+        active:row.querySelector(".ap-active").checked
+      })}).then(function(){ toast("Harga/stok tersimpan, refresh web buat lihat hasilnya"); btn.disabled=false; btn.textContent="Simpan Harga / Stok"; })
+      .catch(function(e){ toast("Gagal simpan: "+e.message); btn.disabled=false; btn.textContent="Simpan Harga / Stok"; });
+    });
+  });
+}
+function adminLoadProducts(){
+  if(!adminSession) return Promise.resolve();
+  return adminFetch("/rest/v1/products?select=*&order=sort.asc")
+    .then(adminRenderProducts)
+    .catch(function(e){ toast("Produk gagal dimuat: "+e.message); });
+}
+$("adminLoginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var email=$("adminEmail").value.trim(), pass=$("adminPass").value;
+  var box=$("adminLoginResult"); box.hidden=false; box.textContent="Lagi login...";
+  adminAuthFetch("/auth/v1/token?grant_type=password",{email:email,password:pass})
+    .then(function(d){ adminSaveSession(d,email); $("adminPass").value=""; box.hidden=true; toast("Login admin berhasil"); adminShowPanel(); })
+    .catch(function(err){ box.textContent="Login gagal: "+err.message+". Cek email/password admin di Supabase ya."; });
+});
+$("adminLogoutBtn").addEventListener("click",function(){
+  adminClearSession(); if(adminPollTimer) clearInterval(adminPollTimer);
+  $("adminBadge").classList.remove("on"); adminShowLogin("Sudah keluar dari panel admin."); toast("Sudah keluar");
+});
+$("adminRefreshOrders").addEventListener("click",function(){ adminLoadOrders(false); toast("Order di-refresh"); });
+$("adminTabOrders").addEventListener("click",function(){
+  $("adminTabOrders").classList.add("on"); $("adminTabProducts").classList.remove("on");
+  $("adminOrdersBox").hidden=false; $("adminProductsBox").hidden=true; adminLoadOrders(false);
+});
+$("adminTabProducts").addEventListener("click",function(){
+  $("adminTabProducts").classList.add("on"); $("adminTabOrders").classList.remove("on");
+  $("adminProductsBox").hidden=false; $("adminOrdersBox").hidden=true; adminLoadProducts();
+});
+$("adminSeedBtn").addEventListener("click",function(){
+  var btn=this; btn.disabled=true; btn.textContent="Mengisi katalog...";
+  var rows=PRODUCTS.map(function(p,i){ return {name:p.name,category:p.cat,price:p.vars[0].price,stock:p.stock||"cek",active:true,sort:i+1}; });
+  adminFetch("/rest/v1/products?on_conflict=name",{method:"POST",headers:{"Prefer":"resolution=merge-duplicates,return=representation"},body:JSON.stringify(rows)})
+    .then(function(){ toast("Katalog awal tersimpan di database"); adminLoadProducts(); })
+    .catch(function(e){ toast("Gagal isi katalog: "+e.message+" (jalankan SQL panel admin dulu ya)"); })
+    .then(function(){ btn.disabled=false; btn.textContent="Isi / Samakan Katalog Awal (25 Aplikasi)"; });
+});
+$("adminNotifBtn").addEventListener("click",function(){
+  if(!window.Notification){ toast("Browser ini tidak dukung notif, notif di web tetap jalan"); return; }
+  Notification.requestPermission().then(function(perm){
+    toast(perm==="granted"?"Notif order diaktifkan":"Izin notif belum diberikan, notif di web tetap jalan");
+    if(perm==="granted"){ try{ new Notification("Ansel Store",{body:"Notif order baru aktif."}); }catch(e){} }
+  });
+});
+if(adminSession){ adminShowPanel(); }
+if(location.hash==="#admin"){ goto("admin"); }
+
 </script>
 </body>
 </html>
