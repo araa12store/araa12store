@@ -526,7 +526,7 @@ footer{color:#7E8A83}
 
     <section aria-label="Testimoni">
       <div class="sec-head"><h2>Testimoni</h2></div>
-      <p class="sec-sub">Kata pembeli Ansel Store, apa adanya. Filter sesuai kategori yang kamu cari.</p>
+      <p class="sec-sub">Filter sesuai kategori yang kamu cari.</p>
       <div class="chips testi-filters" id="testiFilters" role="tablist" aria-label="Filter kategori testimoni">
         <button type="button" class="chip on" data-testi-filter="Semua">Semua</button>
         <button type="button" class="chip" data-testi-filter="Streaming">Streaming</button>
@@ -537,7 +537,7 @@ footer{color:#7E8A83}
       </div>
       <div class="tcard" id="testiEmpty">
         <b id="testiEmptyTitle">Belum ada testimoni</b>
-        <p id="testiEmptyText">Toko ini baru mulai, jadi belum ada testimoni pembeli. Nggak mau ngarang — nanti testimoni asli dari pembeli pertama tampil di sini.</p>
+        <p id="testiEmptyText">Belum ada testimoni. Nanti testimoni asli tampil di sini.</p>
       </div>
       <form class="formcard" id="testiForm">
         <div class="field"><label for="tName">Nama / username</label>
@@ -1187,7 +1187,7 @@ document.querySelectorAll("[data-testi-filter]").forEach(function(btn){
     var cat = btn.getAttribute("data-testi-filter");
     $("testiEmptyTitle").textContent = cat === "Semua" ? "Belum ada testimoni" : "Belum ada testimoni " + cat;
     $("testiEmptyText").textContent = cat === "Semua"
-      ? "Toko ini baru mulai, jadi belum ada testimoni pembeli. Nggak mau ngarang — nanti testimoni asli dari pembeli pertama tampil di sini."
+      ? "Belum ada testimoni. Nanti testimoni asli tampil di sini."
       : "Belum ada testimoni asli untuk kategori " + cat + ". Nggak mau ngarang — nanti setelah ada pembeli " + cat + " yang kasih testimoni dan admin approve, baru tampil di sini.";
   });
 });
