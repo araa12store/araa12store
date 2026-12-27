@@ -532,7 +532,7 @@ footer{color:#7E8A83}
         <button type="button" class="chip" data-testi-filter="Streaming">Streaming</button>
         <button type="button" class="chip" data-testi-filter="Musik">Musik</button>
         <button type="button" class="chip" data-testi-filter="Editing">Editing</button>
-        <button type="button" class="chip" data-testi-filter="AI">AI</button>
+        <button type="button" class="chip" data-testi-filter="Lainnya">Lainnya</button>
         <button type="button" class="chip" data-testi-filter="Jasa Web">Jasa Web</button>
       </div>
       <div class="tcard" id="testiEmpty">
@@ -544,7 +544,7 @@ footer{color:#7E8A83}
           <input id="tName" placeholder="Contoh: Kak Dimas" autocomplete="name"></div>
         <div class="field"><label for="tCat">Kategori</label>
           <select id="tCat">
-            <option>Streaming</option><option>Musik</option><option>Editing</option><option>AI</option><option>Jasa Web</option>
+            <option>Streaming</option><option>Musik</option><option>Editing</option><option>Lainnya</option><option>Jasa Web</option>
           </select></div>
         <div class="field"><label for="tText">Isi testimoni</label>
           <textarea id="tText" placeholder="Ceritain pengalaman belanjamu di sini..."></textarea></div>
@@ -833,7 +833,7 @@ function rp(n){ return "Rp" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
 function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
 
 /* ---------- data katalog Ansel Store, cek stok live ---------- */
-var CATS = ["Semua","Streaming","Musik","Editing","AI"];
+var CATS = ["Semua","Streaming","Musik","Editing","Lainnya"];
 function v(name, note, price){ return {name:name, note:note, price:price}; }
 var PRODUCTS = [
  {id:"netflix", name:"Netflix Premium", cat:"Streaming", ini:"N", color:"#b20710", desc:"Sharing = profil di akun bersama. 1P1U = 1 profil, 1 orang, 1 device, bukan akun penuh, layar bisa penuh. Semiprivate lebih leluasa dari sharing biasa.", vars:[v("Sharing 1 hari","Profil sharing, durasi pendek",6000),v("Sharing 3 hari","Profil sharing",12000),v("Sharing 5 hari","Profil sharing",15000),v("Sharing 7 hari","Profil sharing",18000),v("1P2U 1 bulan","1 profil dipakai 2 user",30000),v("1P1U 1 bulan","1 profil, 1 orang, 1 device",45000),v("Semiprivate 1 bulan","Lebih leluasa dari sharing",55000)]},
@@ -855,12 +855,12 @@ var PRODUCTS = [
  {id:"remini", name:"Remini Premium", cat:"Editing", ini:"Re", color:"#00b894", desc:"Perjelas foto pakai AI.", vars:[v("1 bulan","Cek stok dulu",20000)]},
  {id:"alight", name:"Alight Motion Pro", cat:"Editing", ini:"AM", color:"#00bfa5", desc:"Email harus fresh, belum pernah terdaftar di Alight Motion.", vars:[v("12 bulan","Email fresh",30000)]},
  {id:"youku", name:"Youku VIP", cat:"Streaming", ini:"YK", color:"#00a4ff", desc:"Drama dan film Asia. Stok dicek dulu sebelum pesan.", vars:[v("Sharing 1 bulan","Profil sharing, cek stok dulu",15000)]},
- {id:"gemini", name:"Gemini Pro", cat:"AI", ini:"Ge", color:"#4285f4", desc:"AI Google buat kerja & belajar.", vars:[v("Pro 3 bulan","Cek stok dulu",55000)]},
- {id:"duolingo", name:"Duolingo Super", cat:"AI", ini:"Du", color:"#58cc02", desc:"Belajar bahasa tanpa iklan.", vars:[v("1 bulan","Cek stok dulu",20000)]},
- {id:"getcontact", name:"GetContact Premium", cat:"AI", ini:"GC", color:"#00a8e1", desc:"Buyer standby, kode berlaku 3 menit, jangan buka aplikasi sebelum admin bilang selesai, gagal 3x kode hangus.", vars:[v("Premium 1 bulan","Wajib standby saat proses",15000)]},
- {id:"zoom", name:"Zoom Pro", cat:"AI", ini:"Zm", color:"#2d8cff", desc:"Meeting lebih lama.", vars:[v("Pro 1 bulan","Cek stok dulu",75000)]},
- {id:"expressvpn", name:"ExpressVPN", cat:"AI", ini:"EV", color:"#da3940", desc:"VPN premium.", vars:[v("1 bulan","Cek stok dulu",25000)]},
- {id:"hmavpn", name:"HMA VPN", cat:"AI", ini:"HMA", color:"#f39c12", desc:"VPN premium.", vars:[v("1 bulan","Cek stok dulu",20000)]}
+ {id:"gemini", name:"Gemini Pro", cat:"Lainnya", ini:"Ge", color:"#4285f4", desc:"AI Google buat kerja & belajar.", vars:[v("Pro 3 bulan","Cek stok dulu",55000)]},
+ {id:"duolingo", name:"Duolingo Super", cat:"Lainnya", ini:"Du", color:"#58cc02", desc:"Belajar bahasa tanpa iklan.", vars:[v("1 bulan","Cek stok dulu",20000)]},
+ {id:"getcontact", name:"GetContact Premium", cat:"Lainnya", ini:"GC", color:"#00a8e1", desc:"Buyer standby, kode berlaku 3 menit, jangan buka aplikasi sebelum admin bilang selesai, gagal 3x kode hangus.", vars:[v("Premium 1 bulan","Wajib standby saat proses",15000)]},
+ {id:"zoom", name:"Zoom Pro", cat:"Lainnya", ini:"Zm", color:"#2d8cff", desc:"Meeting lebih lama.", vars:[v("Pro 1 bulan","Cek stok dulu",75000)]},
+ {id:"expressvpn", name:"ExpressVPN", cat:"Lainnya", ini:"EV", color:"#da3940", desc:"VPN premium.", vars:[v("1 bulan","Cek stok dulu",25000)]},
+ {id:"hmavpn", name:"HMA VPN", cat:"Lainnya", ini:"HMA", color:"#f39c12", desc:"VPN premium.", vars:[v("1 bulan","Cek stok dulu",20000)]}
 ];
 
 var ICONS={
