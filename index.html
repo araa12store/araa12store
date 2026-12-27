@@ -385,6 +385,18 @@ footer{color:#7E8A83}
 .player-controls button:active{transform:scale(.98)}
 .testi-filters{margin:4px 0 14px}
 @media (prefers-reduced-motion:reduce){.player-card.playing .player-disc{animation:none}#rotatingText{transition:none}}
+
+/* ===== Banner katalog besar di Beranda ===== */
+.catalog-banner{display:flex;align-items:center;gap:16px;width:100%;text-align:left;margin:18px 0 4px;padding:20px;border:1px solid #57450A;border-left:8px solid #FACC15;border-radius:22px;background:linear-gradient(135deg,#191407,#0D1512 70%);color:#fff;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.catalog-banner:active{transform:scale(.99)}
+.catalog-banner .cb-count{flex:0 0 auto;text-align:center;background:#FACC15;color:#050505;border-radius:18px;padding:12px 14px;min-width:84px}
+.catalog-banner .cb-count b{display:block;font-size:34px;line-height:1;font-weight:900}
+.catalog-banner .cb-count small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.catalog-banner .cb-text{min-width:0;flex:1}
+.catalog-banner .cb-text b{display:block;font-size:21px;line-height:1.25}
+.catalog-banner .cb-text span{display:block;color:#C3CFC9;font-size:14.5px;margin-top:5px;line-height:1.45}
+.catalog-banner .cb-cta{display:inline-block;margin-top:12px;background:#0F766E;color:#fff;font-weight:800;font-size:15px;padding:11px 18px;border-radius:99px}
+@media (max-width:380px){.catalog-banner{gap:12px;padding:16px}.catalog-banner .cb-count{min-width:70px;padding:10px}.catalog-banner .cb-count b{font-size:28px}.catalog-banner .cb-text b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -430,6 +442,16 @@ footer{color:#7E8A83}
       <p class="notice"><b>Cek stok dulu ya:</b> harga sesuai katalog, tapi stok berubah cepat. Chat admin buat cek stok, jangan bayar sebelum admin konfirmasi. Pembayaran diverifikasi dari mutasi masuk, bukan cuma screenshot.</p>
     </div>
 
+
+
+    <button class="catalog-banner" data-goto="katalog" aria-label="Lihat semua aplikasi di katalog">
+      <span class="cb-count"><b id="catalogCount">25</b><small>Aplikasi</small></span>
+      <span class="cb-text">
+        <b>Pilihannya banyak, nggak cuma 4 ini!</b>
+        <span><span id="catalogCountText">25</span> aplikasi premium ada di Katalog — streaming, musik, editing, dan lainnya.</span>
+        <span class="cb-cta">Lihat Semua &rsaquo;</span>
+      </span>
+    </button>
 
     <section aria-label="Musik Ansel Store">
       <div class="player-card" id="playerCard">
@@ -823,7 +845,13 @@ function bindCards(root){
     c.addEventListener("click", function(){ openProduct(c.getAttribute("data-product")); });
   });
 }
+function updateCatalogBanner(){
+  var n = PRODUCTS.length;
+  if($("catalogCount")) $("catalogCount").textContent = n;
+  if($("catalogCountText")) $("catalogCountText").textContent = n;
+}
 function renderFeatured(){
+  updateCatalogBanner();
   var html = FEATURED.map(function(id){
     return cardHTML(PRODUCTS.filter(function(p){return p.id===id;})[0]);
   }).join("");
