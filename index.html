@@ -393,8 +393,10 @@ footer{color:#7E8A83}
 .catalog-banner .cb-count b{display:block;font-size:34px;line-height:1;font-weight:900}
 .catalog-banner .cb-count small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
 .catalog-banner .cb-text{min-width:0;flex:1}
-.catalog-banner .cb-text b{display:block;font-size:21px;line-height:1.25}
-.catalog-banner .cb-text span{display:block;color:#C3CFC9;font-size:14.5px;margin-top:5px;line-height:1.45}
+.cb-icons{display:flex;flex-wrap:wrap;gap:6px}
+.cb-icons .tile{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
+.cb-icons .tile svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cb-icons .tile svg .fill{fill:#fff;stroke:none}
 .catalog-banner .cb-cta{display:inline-block;margin-top:12px;background:#0F766E;color:#fff;font-weight:800;font-size:15px;padding:11px 18px;border-radius:99px}
 @media (max-width:380px){.catalog-banner{gap:12px;padding:16px}.catalog-banner .cb-count{min-width:70px;padding:10px}.catalog-banner .cb-count b{font-size:28px}.catalog-banner .cb-text b{font-size:18px}}
 </style>
@@ -447,8 +449,7 @@ footer{color:#7E8A83}
     <button class="catalog-banner" data-goto="katalog" aria-label="Lihat semua aplikasi di katalog">
       <span class="cb-count"><b id="catalogCount">25</b><small>Aplikasi</small></span>
       <span class="cb-text">
-        <b>Pilihannya banyak, nggak cuma 4 ini!</b>
-        <span><span id="catalogCountText">25</span> aplikasi premium ada di Katalog — streaming, musik, editing, dan lainnya.</span>
+        <span class="cb-icons" id="catalogIcons" aria-hidden="true"></span>
         <span class="cb-cta">Lihat Semua &rsaquo;</span>
       </span>
     </button>
@@ -877,7 +878,7 @@ function bindCards(root){
 function updateCatalogBanner(){
   var n = PRODUCTS.length;
   if($("catalogCount")) $("catalogCount").textContent = n;
-  if($("catalogCountText")) $("catalogCountText").textContent = n;
+  if($("catalogIcons")) $("catalogIcons").innerHTML = PRODUCTS.map(function(p){return '<span class="tile" style="background:'+p.color+'" title="'+p.name+'">'+productIcon(p)+'</span>';}).join("");
 }
 function renderFeatured(){
   updateCatalogBanner();
