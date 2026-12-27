@@ -424,10 +424,10 @@ footer{color:#7E8A83}
 .admin-items{font-size:14px;margin-top:8px;line-height:1.55}
 .admin-wa{color:#2DD4BF;font-weight:800;text-decoration:none}
 @keyframes goyang{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.06)}} .tanda-chat{display:inline-block;animation:goyang 1.2s ease-in-out infinite}
-</style>
+.logo-gerak{animation:logoGerak 2s ease-in-out infinite}@keyframes logoGerak{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.06)}}</style>
 </head>
 <body>
-<div class="text-berjalan" style="overflow:hidden;background:#ffcc00;color:#000;font-weight:900;padding:8px 0"><div style="white-space:nowrap;animation:jalan 18s linear infinite">✨ ANSEL STORE BUKA 24 JAM • CEK STOK DULU YA • GARANSI JELAS • CHAT ADMIN RAMAH • ✨ ANSEL STORE BUKA 24 JAM • CEK STOK DULU YA • GARANSI JELAS • CHAT ADMIN RAMAH •</div></div><style>@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}</style>
+<div class="text-berjalan" style="overflow:hidden;background:#ffb3c7;color:#000;font-weight:900;padding:8px 0"><div style="white-space:nowrap;animation:jalan 18s linear infinite">✨ ANSEL STORE BUKA 24 JAM • CEK STOK DULU YA • GARANSI JELAS • CHAT ADMIN RAMAH • ✨ ANSEL STORE BUKA 24 JAM • CEK STOK DULU YA • GARANSI JELAS • CHAT ADMIN RAMAH •</div></div><style>@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}</style>
 
 
 <header>
@@ -453,7 +453,7 @@ footer{color:#7E8A83}
   <div class="view on" id="view-beranda">
     <div class="hero">
       <span class="hero-kicker">Ansel Store &bull; APLIKASI &amp; JASA</span>
-      <h1>Aplikasi Premium,<br><span class="gold">Harga Bersahabat</span></h1>
+      <h1>Aplikasi Premium,<br><span class="gold">Harga Santai</span></h1>
       <p>Streaming, musik, editing, sampai aplikasi lainnya — pilih aplikasinya, tap buat lihat varian, lalu checkout lewat WhatsApp. Admin siap bantu kalau ada kendala.</p>
       <span class="open-pill"><span class="dot"></span> Buka — order via WhatsApp • 24 jam</span>
       <div class="rotating-line" aria-label="Garansi replacement 1-3 hari, tanya admin cek stok dulu"><span id="rotatingText">Garansi replacement 1–3 hari</span></div>
@@ -665,7 +665,7 @@ footer{color:#7E8A83}
 
 <a class="chatfab" id="chatFab" target="_blank" rel="noopener" href="https://wa.me/62895343134885?text=Halo%20Ansel Store%2C%20mau%20tanya-tanya%20dulu%20dong">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg>
-  Chat Admin <span class="tanda-chat" style="background:#ffcc00;color:#000;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800">👋 Tanya-tanya dulu boleh</span>
+  Chat Admin <span class="tanda-chat" style="background:#ffb3c7;color:#000;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800">👋 Tanya-tanya dulu boleh</span>
 </a>
 
 <nav class="bottomnav" aria-label="Menu utama">
@@ -1583,5 +1583,5 @@ if(location.hash==="#admin"){ goto("admin"); }
 function kirimKonsul(){var t=document.getElementById('konsulToko').value||'-';var j=document.getElementById('konsulJenis').value;var b=document.getElementById('konsulBudget').value||'-';var msg='Halo Ansel Store, aku mau konsultasi jasa web.\n\nTokoku: '+t+'\nJenis web yang dicari: '+j+'\nBudget: '+b+'\n\nDibantu pilihkan paket yang pas ya kak.';window.open('https://wa.me/62895343134885?text='+encodeURIComponent(msg),'_blank');}
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script><script>window.aktifkanNotifHP=async function(){try{if(!('Notification' in window)){alert('HP ini belum mendukung notif web.');return;}var izin=await Notification.requestPermission();if(izin!=='granted'){alert('Izin notif belum diberikan.');return;}if(!firebase.apps.length)firebase.initializeApp({apiKey:"AIzaSyA0y972hSAcxmIhQSTWjR3-aMgQaHJtLJg",authDomain:"ansel-store.firebaseapp.com",projectId:"ansel-store",storageBucket:"ansel-store.firebasestorage.app",messagingSenderId:"776128234467",appId:"1:776128234467:web:47e7f0b8aea0d63f23d6d6"});var reg=await navigator.serviceWorker.register('./firebase-messaging-sw.js');var token=await firebase.messaging().getToken({vapidKey:'BL9fE6C8bD_9m8F_t16QIc8HxvbFG452A3xUwp9OsW3NL0V1GzVgtnd6jnyYqjbtSI39Od_0FsSHCl1QWtLglkk',serviceWorkerRegistration:reg});localStorage.setItem('ansel_fcm_token',token);alert('Notif HP aktif di perangkat ini.');}catch(e){alert('Notif belum bisa aktif: '+e.message);}};</script>
-<div class="scroll-text" style="position:fixed;left:0;right:0;bottom:150px;z-index:40;overflow:hidden;background:#111;color:#ffcc00;font-weight:800;padding:6px 0;border-top:1px solid #333"><div style="white-space:nowrap;animation:jalan 16s linear infinite">🔥 PROMO HARI INI • TANYA ADMIN DULU • STOK TERBATAS • 🔥 PROMO HARI INI • TANYA ADMIN DULU • STOK TERBATAS •</div></div></body>
+<div class="scroll-text" style="position:fixed;left:0;right:0;bottom:150px;z-index:40;overflow:hidden;background:#111;color:#ffb3c7;font-weight:800;padding:6px 0;border-top:1px solid #333"><div style="white-space:nowrap;animation:jalan 16s linear infinite">🔥 PROMO HARI INI • TANYA ADMIN DULU • STOK TERBATAS • 🔥 PROMO HARI INI • TANYA ADMIN DULU • STOK TERBATAS •</div></div></body>
 </html>
