@@ -1356,7 +1356,6 @@ function toast(msg){
 
 /* ---------- navigation ---------- */
 function goto(view){
-  if(view==="club" && typeof pauseMusicForBackground==="function") pauseMusicForBackground();
   ["beranda","katalog","club","jasa","admin"].forEach(function(x){
     $("view-"+x).classList.toggle("on", x===view);
   });
