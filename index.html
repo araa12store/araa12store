@@ -1002,7 +1002,7 @@ body{padding-bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--botto
         </div>
         <button class="spin-btn" id="araaSpinBtn" type="button" disabled>Menang Kuis Dulu Yaa Kakaa 🔒💕</button>
         <div class="game-result" id="araaGameResult">Araa sudah siap, kakaa siap juga? 🐱💕</div>
-        <p class="game-note">Rodanya kebuka kalau skor kuis kakaa 5 dari 5 yaa ✨ Hadiahnya nanti Araa bantuin klaim lewat WhatsApp 💕</p>
+        <p class="game-note">Rodanya kebuka kalau skor kuis kakaa 5 dari 5 yaa ✨ Hadiah cuma bisa diklaim 1 kali per nomor WhatsApp, klaimnya lewat WhatsApp waktu order yaa 💕</p>
       </section>
       <h3 style="margin:20px 0 10px;color:#7a1230">Cara Dapat Stamp 🐾</h3>
       <div class="steps">
@@ -1661,10 +1661,10 @@ trackAudio.loop = false;
 trackAudio.volume = 1;
 /* playlist nada buatan sendiri (WebAudio) — bunyi hanya setelah user tap Putar */
 var TRACKS = [
-  {title:"Cherish My Love", src:"lagu4.mp3?v=85"},
-  {title:"Oplosan Pokoke Joget", src:"musik.mp3?v=85"},
-  {title:"Boba Date", src:"lagu2.mp3?v=85"},
-  {title:"Not Cute Anymore", src:"lagu3.mp3?v=85"},
+  {title:"Cherish My Love", src:"lagu4.mp3?v=86"},
+  {title:"Oplosan Pokoke Joget", src:"musik.mp3?v=86"},
+  {title:"Boba Date", src:"lagu2.mp3?v=86"},
+  {title:"Not Cute Anymore", src:"lagu3.mp3?v=86"},
 ];
 var PATTERN = [0,1,2,3,2,1,2,3];
 var loadedTrackSrc="";
@@ -2034,7 +2034,7 @@ function kirimKonsul(){var t=document.getElementById('konsulToko').value||'-';va
   if(!wheel||!btn||!result)return;
   var rotation=0;
   var unlocked=false;
-  window.addEventListener('araaQuizPerfect',function(){unlocked=true;btn.disabled=false;btn.textContent='Putar Sekarang ✨';result.textContent='Roda kebuka! Satu kesempatan buat kamu 🎡';});
+  window.addEventListener('araaQuizPerfect',function(){if(localStorage.getItem('araa_hadiah_klaim')){result.textContent='Hadiah roda sudah pernah kamu klaim di HP ini yaa kakaa, 1 kali per nomor WhatsApp 💕';btn.disabled=true;btn.textContent='Sudah Pernah Klaim 🔒';return;}unlocked=true;btn.disabled=false;btn.textContent='Putar Sekarang ✨';result.textContent='Roda kebuka! Satu kesempatan buat kamu 🎡';});
   function pick(){
     var total=prizes.reduce(function(a,p){return a+p.weight},0);
     var r=Math.random()*total;
@@ -2064,7 +2064,7 @@ function kirimKonsul(){var t=document.getElementById('konsulToko').value||'-';va
     result.textContent='Deg-degan nggak kakaa? ✨';
     wheel.style.transform='rotate('+rotation+'deg)';
     setTimeout(function(){
-      result.textContent=prizes[index].msg;
+      var kode='ARAA-'+Math.random().toString(36).slice(2,8).toUpperCase();if(index!==1&&index!==3&&index!==7){localStorage.setItem('araa_hadiah_klaim',kode+'|'+prizes[index].label);result.innerHTML=prizes[index].msg+'<br>Kode klaim kamu: <b>'+kode+'</b><br>Screenshot ini, kirim ke WhatsApp Araa waktu order yaa. Klaim cuma 1 kali per nomor WhatsApp 💕';}else{result.textContent=prizes[index].msg;}
       unlocked=false;btn.disabled=true;btn.textContent='Kesempatan Habis 🔒';
       if(index!==1&&index!==3&&index!==7)hearts();
     },4900);
