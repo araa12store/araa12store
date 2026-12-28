@@ -1674,7 +1674,10 @@ var TRACKS = [
     [164.81,196.00,246.94,329.63],[196.00,246.94,293.66,392.00]]}
 ];
 var PATTERN = [0,1,2,3,2,1,2,3];
-var loadedTrackSrc=""; if(TRACKS[0].src){ trackAudio.src = TRACKS[0].src; loadedTrackSrc=TRACKS[0].src; trackAudio.load(); }
+var loadedTrackSrc="";
+function trackBlobUrl(src){ try{ var b=atob(src.split(",")[1]); var arr=new Uint8Array(b.length); for(var i=0;i<b.length;i++) arr[i]=b.charCodeAt(i); return URL.createObjectURL(new Blob([arr],{type:"audio/mpeg"})); }catch(e){ return src; } }
+if(TRACKS[0].src){ loadedTrackSrc=TRACKS[0].src; trackAudio.src=trackBlobUrl(TRACKS[0].src); trackAudio.load();
+  trackAudio.muted=true; var prime=trackAudio.play(); if(prime&&prime.then){ prime.then(function(){ trackAudio.pause(); trackAudio.currentTime=0; trackAudio.muted=false; }).catch(function(){ trackAudio.muted=false; }); } }
 function playNote(freq, when, dur, vol, type){
   var o = audio.createOscillator(), g = audio.createGain();
   o.type = type || "sine"; o.frequency.value = freq;
@@ -1722,7 +1725,7 @@ function startCurrentTrack(silentFail){
   if(track.src){
     clearTimeout(musicTimer);
     if(audio && audio.suspend) audio.suspend();
-    if(loadedTrackSrc !== track.src){ trackAudio.src = track.src; loadedTrackSrc=track.src; trackAudio.load(); }
+    if(loadedTrackSrc !== track.src){ loadedTrackSrc=track.src; trackAudio.src=trackBlobUrl(track.src); trackAudio.load(); }
     trackAudio.volume = 1;
     trackAudio.muted = false;
     var p;
