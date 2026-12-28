@@ -52,7 +52,7 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,#0A2E4
 @keyframes eq{0%,100%{height:6px}50%{height:18px}}
 .iconbtn.playing .eq{display:flex}
 .iconbtn.playing .note{display:none}
-@media(prefers-reduced-motion:reduce){.eq i{animation:none;height:12px}html{scroll-behavior:auto}}
+
 
 /* ---------- hero ---------- */
 .hero{text-align:center;padding:30px 4px 8px}
@@ -190,7 +190,7 @@ footer{margin-top:44px;text-align:center;color:#5B7183;font-size:13.5px;padding:
   padding:14px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translateY(105%);transition:transform .28s ease;max-height:88dvh;overflow:auto}
 .sheet.on{transform:none}
-@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+
 .grab{width:46px;height:5px;border-radius:99px;background:#C7DDE0;margin:2px auto 16px}
 .sheet h3{font-family:Sora,sans-serif;font-size:21px;margin:0}
 .sheet .sub{color:var(--muted);margin:4px 0 16px;font-size:14.5px}
@@ -384,7 +384,7 @@ footer{color:#7E8A83}
 .player-controls #musicPauseBtn{background:#FACC15;color:#050505;border-color:#FACC15}
 .player-controls button:active{transform:scale(.98)}
 .testi-filters{margin:4px 0 14px}
-@media (prefers-reduced-motion:reduce){.player-card.playing .player-disc{animation:none}#rotatingText{transition:none}}
+
 
 /* ===== Banner katalog besar di Beranda Lucuu ✨ ===== */
 .catalog-banner{display:flex;align-items:center;gap:16px;width:100%;text-align:left;margin:18px 0 4px;padding:20px;border:1px solid #57450A;border-left:8px solid #FACC15;border-radius:22px;background:linear-gradient(135deg,#191407,#0D1512 70%);color:#fff;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.5)}
@@ -518,7 +518,7 @@ h2{color:#43152b;border-left-color:#ff6fa5}.empty{color:#7a4a61}
 @keyframes araaOpenShine{0%,55%{left:-45%}85%,100%{left:115%}}
 @keyframes araaOpenDot{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 @keyframes araaOpenRing{0%{transform:scale(.65);opacity:.9}100%{transform:scale(1.55);opacity:0}}
-@media(prefers-reduced-motion:reduce){.hero .open-pill,.hero .open-pill:after,.hero .open-pill .dot,.hero .open-pill .dot:after{animation:none}}
+
 
 
 /* Contoh v7: empat tombol utama beranimasi gemes bergantian. */
@@ -533,7 +533,7 @@ h2{color:#43152b;border-left-color:#ff6fa5}.empty{color:#7a4a61}
 .hero .cta-grid .btn:active{animation:none;transform:scale(.96)}
 @keyframes araaBtnGemes{0%,100%{transform:translateY(0) rotate(0deg)}35%{transform:translateY(-4px) rotate(-.6deg)}65%{transform:translateY(1px) rotate(.6deg)}}
 @keyframes araaBtnShine{0%,58%{left:-55%}88%,100%{left:120%}}
-@media(prefers-reduced-motion:reduce){.hero .cta-grid .btn,.hero .cta-grid .btn:before{animation:none}}
+
 
 
 /* Contoh v9: dua pill keunggulan + kotak cek stok lebih cantik. */
@@ -546,7 +546,7 @@ h2{color:#43152b;border-left-color:#ff6fa5}.empty{color:#7a4a61}
 .hero .notice:before{content:"🐱";position:absolute;top:-17px;right:18px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff;border:2px solid #ffb3c7;box-shadow:0 8px 18px rgba(214,51,108,.18);font-size:20px}
 .hero .notice b{color:#c2184f}
 @keyframes araaPerkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@media(prefers-reduced-motion:reduce){.hero .perks span{animation:none}}
+
 
 
 /* Contoh v10: menu cepat empat kartu lebih cantik dan gemes. */
@@ -567,14 +567,14 @@ h2{color:#43152b;border-left-color:#ff6fa5}.empty{color:#7a4a61}
 .quick .qcard:active{animation:none;transform:scale(.98)}
 @keyframes araaQuickFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes araaQuickSparkle{0%,100%{transform:scale(.85) rotate(0deg);opacity:.45}50%{transform:scale(1.15) rotate(12deg);opacity:1}}
-@media(prefers-reduced-motion:reduce){.quick .qcard,.quick .qcard:after{animation:none}}
+
 
 
 /* Contoh v11: teks berjalan atas lebih cantik. */
 .text-berjalan{background:linear-gradient(90deg,#ffd6e8,#fff3bf,#cdeffd,#e4d7ff,#ffd6e8)!important;background-size:220% 100%!important;color:#7a1230!important;padding:10px 0!important;border-bottom:2px dashed rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(214,51,108,.14);letter-spacing:.02em;animation:araaMarqueeGlow 7s linear infinite}
 .text-berjalan>div{text-shadow:0 1px 0 rgba(255,255,255,.85)}
 @keyframes araaMarqueeGlow{0%{background-position:0% 50%}100%{background-position:220% 50%}}
-@media(prefers-reduced-motion:reduce){.text-berjalan{animation:none}}
+
 
 
 /* Contoh v12: logo tengah berkilau dan glow gemes. */
@@ -584,7 +584,7 @@ h2{color:#43152b;border-left-color:#ff6fa5}.empty{color:#7a4a61}
 @keyframes araaLogoGlow{0%,100%{filter:drop-shadow(0 14px 26px rgba(214,51,108,.22))}50%{filter:drop-shadow(0 18px 38px rgba(255,105,160,.48))}}
 @keyframes araaLogoRing{0%,100%{box-shadow:0 0 0 7px rgba(255,214,232,.35),0 18px 42px rgba(214,51,108,.20)}50%{box-shadow:0 0 0 11px rgba(255,214,232,.55),0 22px 52px rgba(214,51,108,.34)}}
 @keyframes araaLogoShine{0%,45%{background-position:130% 0}82%,100%{background-position:-130% 0}}
-@media(prefers-reduced-motion:reduce){.hero .logo-tengah,.hero .logo-tengah:before,.hero .logo-tengah:after{animation:none}}
+
 
 
 /* Contoh v13: logo tengah berdenyut seperti nadi, kilau tetap jalan. */
@@ -592,7 +592,7 @@ h2{color:#43152b;border-left-color:#ff6fa5}.empty{color:#7a4a61}
 .hero .logo-tengah:before{animation:araaLogoPulseRing 1.8s ease-in-out infinite}
 @keyframes araaLogoPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 14px 26px rgba(214,51,108,.22))}14%{transform:scale(1.035);filter:drop-shadow(0 18px 40px rgba(255,105,160,.50))}28%{transform:scale(1)}42%{transform:scale(1.025);filter:drop-shadow(0 17px 36px rgba(255,105,160,.42))}58%{transform:scale(1)}}
 @keyframes araaLogoPulseRing{0%,100%{box-shadow:0 0 0 7px rgba(255,214,232,.35),0 18px 42px rgba(214,51,108,.20)}14%{box-shadow:0 0 0 14px rgba(255,214,232,.58),0 24px 56px rgba(214,51,108,.36)}28%{box-shadow:0 0 0 8px rgba(255,214,232,.40),0 19px 44px rgba(214,51,108,.23)}42%{box-shadow:0 0 0 12px rgba(255,214,232,.52),0 22px 52px rgba(214,51,108,.32)}58%{box-shadow:0 0 0 7px rgba(255,214,232,.35),0 18px 42px rgba(214,51,108,.20)}}
-@media(prefers-reduced-motion:reduce){.hero .logo-tengah,.hero .logo-tengah:before{animation:none}}
+
 
 
 /* Contoh v14: brand header Araa12 Store lebih cantik. */
@@ -604,7 +604,7 @@ header .brand b{background:linear-gradient(90deg,#7a1230,#d6336c,#7c3aed);-webki
 header .brand small{color:#8a4058!important;font-weight:700}
 @keyframes araaBrandPulse{0%,100%{transform:scale(1)}14%{transform:scale(1.06)}28%{transform:scale(1)}42%{transform:scale(1.045)}58%{transform:scale(1)}}
 @keyframes araaBrandSparkle{0%,100%{transform:scale(.85) rotate(0deg);opacity:.55}50%{transform:scale(1.18) rotate(14deg);opacity:1}}
-@media(prefers-reduced-motion:reduce){header .brand:after,header .mark,header .mark:after{animation:none}}
+
 
 
 /* Contoh v15: subtitle header dihapus, nama toko lebih fokus. */
@@ -625,7 +625,7 @@ header .brand b{font-size:22px;line-height:1}
 @keyframes araaCountPulse{0%,100%{transform:scale(1);box-shadow:0 10px 24px rgba(250,204,21,.28)}14%{transform:scale(1.045);box-shadow:0 14px 32px rgba(250,204,21,.48)}28%{transform:scale(1)}42%{transform:scale(1.032)}58%{transform:scale(1)}}
 @keyframes araaCtaPulse{0%,100%{transform:scale(1)}14%{transform:scale(1.035)}28%{transform:scale(1)}42%{transform:scale(1.025)}58%{transform:scale(1)}}
 @keyframes araaIconWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@media(prefers-reduced-motion:reduce){.catalog-banner,.catalog-banner .cb-count,.catalog-banner .cb-cta,.catalog-banner .cb-icons .tile{animation:none}}
+
 
 
 /* Contoh v18: dua teks berjalan tengah lebih cantik. */
@@ -634,7 +634,7 @@ header .brand b{font-size:22px;line-height:1}
 .araa-marquee-2{background:linear-gradient(90deg,#cdeffd,#e4d7ff,#ffd6e8,#cdeffd)!important;margin:0 0 14px}
 .araa-marquee>div{text-shadow:0 1px 0 rgba(255,255,255,.9)}
 .araa-marquee-2>div{animation-direction:reverse!important}
-@media(prefers-reduced-motion:reduce){.araa-marquee{animation:none}}
+
 
 
 /* Contoh v19: Chat Araa jadi pill melayang kecil, tidak menutupi konten. */
@@ -644,7 +644,7 @@ header .brand b{font-size:22px;line-height:1}
 .chatfab .tanda-chat{background:#fff0f6!important;color:#7a1230!important;border:1px solid #ffb3c7;padding:3px 8px!important;font-size:10.5px!important;white-space:nowrap;box-shadow:0 4px 12px rgba(122,18,48,.14)}
 @keyframes araaChatPulse{0%,100%{transform:translateY(0) scale(1)}14%{transform:translateY(-2px) scale(1.025)}28%{transform:translateY(0) scale(1)}42%{transform:translateY(-1px) scale(1.018)}58%{transform:translateY(0) scale(1)}}
 @media(max-width:380px){.chatfab{right:10px!important;bottom:112px!important;padding:10px 12px!important}.chatfab .tanda-chat{display:none}}
-@media(prefers-reduced-motion:reduce){.chatfab,.chatfab:before{animation:none}}
+
 
 
 /* Contoh v20: menu bawah dan Chat Araa lebih kecil/ringkas. */
@@ -728,7 +728,7 @@ body{padding-bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--botto
 @keyframes araaSparklePop{0%,100%{transform:scale(.85) rotate(-8deg);opacity:.75}50%{transform:scale(1.18) rotate(10deg);opacity:1}}
 @keyframes araaHeartFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.12)}}
 @keyframes araaTitleWiggle{0%,100%{transform:rotate(-.4deg) scale(1)}50%{transform:rotate(.4deg) scale(1.015)}}
-@media(prefers-reduced-motion:reduce){.hero-kicker,.hero h1:before,.hero h1:after,.hero h1 .gold{animation:none}}
+
 
 
 /* Contoh v37: jejak paw, telinga kucing menu aktif, Araa nongol. */
@@ -744,7 +744,7 @@ body{padding-bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--botto
 .araa-peek-cat{width:58px;height:58px;border-radius:50%;background:#fff0f6 var(--logo) center/cover no-repeat;border:3px solid #fff;box-shadow:0 0 0 3px #ffd6e8,0 10px 20px rgba(190,24,93,.25)}
 .araa-peek-bubble{margin-bottom:28px;padding:8px 11px;border-radius:16px 16px 16px 4px;background:#fff;color:#be185d;border:2px dashed #ff8fbd;font-size:13px;font-weight:900;box-shadow:0 8px 18px rgba(190,24,93,.16);white-space:nowrap}
 @keyframes araaPeek{0%,68%,100%{transform:translateX(-125%) rotate(-3deg)}76%,90%{transform:translateX(0) rotate(2deg)}94%{transform:translateX(-8%) rotate(-2deg)}}
-@media(prefers-reduced-motion:reduce){.araa-peek,.bottomnav button.active:before,.bottomnav button.active:after{animation:none}.araa-peek{display:none}}
+
 
 
 /* Contoh v38: hati kecil beterbangan saat produk masuk keranjang. */
@@ -760,7 +760,7 @@ body{padding-bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--botto
 .araa-bg-float span{position:absolute;bottom:-42px;opacity:0;animation:araaBgFloat linear infinite;filter:drop-shadow(0 3px 5px rgba(190,24,93,.16))}
 @keyframes araaBgFloat{0%{transform:translateY(0) translateX(0) rotate(-10deg);opacity:0}12%{opacity:.34}55%{transform:translateY(-56vh) translateX(18px) rotate(9deg);opacity:.28}88%{opacity:.22}100%{transform:translateY(-112vh) translateX(-14px) rotate(18deg);opacity:0}}
 .wrap{position:relative;z-index:2}
-@media(prefers-reduced-motion:reduce){.araa-bg-float{display:none}}
+
 
 
 /* Contoh v40: empat pose Araa dipakai sesuai tempatnya. */
@@ -823,7 +823,7 @@ body{padding-bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--botto
 .araa-stage-cat{width:min(76vw,300px)!important;height:auto!important;aspect-ratio:1/1;border-radius:28px!important;background:#ffd6e8}
 .araa-stage.dancing .araa-stage-cat,.araa-stage.singing .araa-stage-cat{animation:none!important}
 
-@media(prefers-reduced-motion:reduce){.hero,.catalog-banner,.player-card,.qcard,.pcard,.tcard,.formcard,.jcard,.step{animation:none}}
+
 </style>
 <style>.surya-pill{display:inline-block;margin:-58px auto 14px;padding:3px 14px;border:2px solid #db2779;border-radius:999px;background:#fff;color:#be185d;font-style:italic;font-weight:700;font-size:13px;animation:suryaBounce 1.6s ease-in-out infinite;box-shadow:0 4px 14px rgba(219,39,119,.25)}@keyframes suryaBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.06)}}</style><style>.araa-wave-wrap,.araa-peek{display:none!important}</style><style>img[alt="QRIS Araa12 Store"]{border-radius:28px;animation:qrisGlow 1.8s ease-in-out infinite}@keyframes qrisGlow{0%,100%{box-shadow:0 0 0 3px #f9a8d4,0 0 18px 4px rgba(236,72,153,.45)}50%{box-shadow:0 0 0 5px #fde68a,0 0 34px 10px rgba(236,72,153,.75)}}</style></head>
 <body>
@@ -1661,10 +1661,10 @@ trackAudio.loop = false;
 trackAudio.volume = 1;
 /* playlist nada buatan sendiri (WebAudio) — bunyi hanya setelah user tap Putar */
 var TRACKS = [
-  {title:"Cherish My Love", src:"lagu4.mp3?v=87"},
-  {title:"Oplosan Pokoke Joget", src:"musik.mp3?v=87"},
-  {title:"Boba Date", src:"lagu2.mp3?v=87"},
-  {title:"Not Cute Anymore", src:"lagu3.mp3?v=87"},
+  {title:"Cherish My Love", src:"lagu4.mp3?v=88"},
+  {title:"Oplosan Pokoke Joget", src:"musik.mp3?v=88"},
+  {title:"Boba Date", src:"lagu2.mp3?v=88"},
+  {title:"Not Cute Anymore", src:"lagu3.mp3?v=88"},
 ];
 var PATTERN = [0,1,2,3,2,1,2,3];
 var loadedTrackSrc="";
