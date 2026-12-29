@@ -1653,12 +1653,21 @@ $("testiForm").addEventListener("submit", function(e){
 /* ---------- musik: nada lembut buatan sendiri (WebAudio), bunyi setelah di-tap ---------- */
 var audio = null, musicOn = false, musicTimer = null, step = 0, trackIndex = 0;
 var musicPausedByBackground = false;
+var musicPlayGeneration = 0;
+var musicPrimeAllowed = false;
 var trackAudio = new Audio();
 trackAudio.preload = "auto";
 trackAudio.setAttribute("playsinline","");
 trackAudio.muted = false;
 trackAudio.loop = false;
 trackAudio.volume = 1;
+/* jaga-jaga: audio tidak boleh bunyi kalau status musik mati
+   (mis. play() lama baru jalan setelah pindah aplikasi) */
+function guardTrackAudioPlay(){
+  if(!musicOn && !musicPrimeAllowed) trackAudio.pause();
+}
+trackAudio.addEventListener("play", guardTrackAudioPlay);
+trackAudio.addEventListener("playing", guardTrackAudioPlay);
 /* playlist nada buatan sendiri (WebAudio) — bunyi hanya setelah user tap Putar */
 var TRACKS = [
   {title:"Cherish My Love", src:"lagu4.mp3?v=92"},
@@ -1670,7 +1679,7 @@ var PATTERN = [0,1,2,3,2,1,2,3];
 var loadedTrackSrc="";
 function trackBlobUrl(src){ try{ var b=atob(src.split(",")[1]); var arr=new Uint8Array(b.length); for(var i=0;i<b.length;i++) arr[i]=b.charCodeAt(i); return URL.createObjectURL(new Blob([arr],{type:"audio/mpeg"})); }catch(e){ return src; } }
 if(TRACKS[0].src){ loadedTrackSrc=TRACKS[0].src; trackAudio.src=TRACKS[0].src; trackAudio.load();
-  trackAudio.muted=true; var prime=trackAudio.play(); if(prime&&prime.then){ prime.then(function(){ trackAudio.pause(); trackAudio.currentTime=0; trackAudio.muted=false; }).catch(function(){ trackAudio.muted=false; }); } }
+  trackAudio.muted=true; musicPrimeAllowed=true; var prime=trackAudio.play(); if(prime&&prime.then){ prime.then(function(){ trackAudio.pause(); trackAudio.currentTime=0; trackAudio.muted=false; musicPrimeAllowed=false; }).catch(function(){ trackAudio.muted=false; musicPrimeAllowed=false; }); } else { musicPrimeAllowed=false; } }
 function playNote(freq, when, dur, vol, type){
   var o = audio.createOscillator(), g = audio.createGain();
   o.type = type || "sine"; o.frequency.value = freq;
@@ -1714,6 +1723,10 @@ function stopTrackAudio(reset){
   if(reset) trackAudio.currentTime = 0;
 }
 function startCurrentTrack(silentFail){
+  if(document.hidden || document.visibilityState === "hidden"){
+    musicOn = false; musicPausedByBackground = true; renderMusic(); return;
+  }
+  var generation = ++musicPlayGeneration;
   var track = TRACKS[trackIndex];
   if(track.src){
     clearTimeout(musicTimer);
@@ -1725,9 +1738,10 @@ function startCurrentTrack(silentFail){
     try { p = trackAudio.play(); } catch(err){ p = Promise.reject(err); }
     if(p && p.then){
       p.then(function(){
-        if(!musicOn){ trackAudio.pause(); return; }
+        if(!musicOn || generation !== musicPlayGeneration){ trackAudio.pause(); return; }
         firstTapMusicDone = true; musicPausedByBackground = false;
       }).catch(function(){
+        if(generation !== musicPlayGeneration) return;
         musicOn = false; firstTapMusicDone = false; renderMusic();
         if(!silentFail) toast("Musik belum bisa diputar, tap Putar lagi ya");
       });
@@ -1761,6 +1775,7 @@ function toggleMusic(){
   }
 }
 function changeTrack(delta){
+  if(document.hidden || document.visibilityState === "hidden"){ pauseMusicForBackground(); return; }
   trackIndex = (trackIndex + delta + TRACKS.length) % TRACKS.length;
   step = 0;
   clearTimeout(musicTimer);
@@ -1772,25 +1787,51 @@ function changeTrack(delta){
 /* pindah aplikasi/tab: musik pause otomatis dan tidak nyala sendiri saat balik.
    Musik baru lanjut kalau user tap lagi (di mana saja atau tombol Putar). */
 function pauseMusicForBackground(){
-  if(!musicOn) return;
+  var wasOn = musicOn;
+  musicPlayGeneration++;
   musicOn = false;
-  musicPausedByBackground = true;
+  if(wasOn || !trackAudio.paused) musicPausedByBackground = true;
   clearTimeout(musicTimer);
   stopTrackAudio(false);
   if(audio && audio.suspend) audio.suspend();
   renderMusic();
 }
+/* balik ke web: tetap diam, tidak auto-resume. Musik hanya nyala lagi kalau di-tap. */
+function ensureMusicStaysPaused(){
+  if(!musicOn && !trackAudio.paused) pauseMusicForBackground();
+}
 document.addEventListener("visibilitychange", function(){
   if(document.hidden || document.visibilityState === "hidden") pauseMusicForBackground();
+  else ensureMusicStaysPaused();
 });
 window.addEventListener("pagehide", pauseMusicForBackground);
+window.addEventListener("beforeunload", pauseMusicForBackground);
 window.addEventListener("blur", pauseMusicForBackground);
+document.addEventListener("freeze", pauseMusicForBackground);
+window.addEventListener("focus", ensureMusicStaysPaused);
+window.addEventListener("pageshow", ensureMusicStaysPaused);
+/* webview in-app (WA/X) kadang tidak mengirim blur/visibility saat pindah
+   aplikasi, jadi cek berkala: halaman hidden / kehilangan fokus = pause. */
+var musicUnfocusedChecks = 0;
+setInterval(function(){
+  if(!musicOn && trackAudio.paused){ musicUnfocusedChecks = 0; return; }
+  if(document.hidden || document.visibilityState === "hidden"){
+    musicUnfocusedChecks = 0; pauseMusicForBackground(); return;
+  }
+  if(document.hasFocus && !document.hasFocus()){
+    musicUnfocusedChecks++;
+    if(musicUnfocusedChecks >= 2){ musicUnfocusedChecks = 0; pauseMusicForBackground(); }
+  } else {
+    musicUnfocusedChecks = 0;
+  }
+}, 400);
 $("musicBtn").addEventListener("click", toggleMusic);
 $("musicPauseBtn").addEventListener("click", toggleMusic);
 /* tap pertama di mana saja langsung memutar musik, tanpa mengganggu katalog/cart */
 var firstTapMusicDone = false;
 var firstTapAttemptAt = 0;
 function startMusicFirstTap(e){
+  if(document.hidden || document.visibilityState === "hidden") return;
   var club=document.getElementById("view-club"); if(club && club.classList.contains("on")) return;
   if(musicOn || (firstTapMusicDone && !musicPausedByBackground)) return;
   if(e && e.target && e.target.closest && e.target.closest("#musicBtn,#musicPauseBtn")) return;
